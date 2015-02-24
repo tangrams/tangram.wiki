@@ -12,22 +12,28 @@ roads:
 ```
 ## Properties
 
+- [name](#name)
+- [order](#order)
+- [color](#color)
+- [width](#width)
+- [interactive](#interactive)
+- [outline](#outline)
+
+
 All properties are optional, though if no `color` is applied, the layer may fail to draw.
 
 #### `name`
 - ascii string -  associates a `style` with an object defined in the [[styles]] block.
-
-#### `interactive`
-- `True` or `False`, or any function which returns either value.
-
-When `True` this value triggers functionality defined in style.js. Currently this defaults to Tangram's "[feature selection]" behavior.
 
 #### `order`
 Allowed values:
 - `int` or `float`
 - JavaScript functions which return a number: `function() { return (feature.z-order); }`
 
-`order` applies a z-offset to the style. Useful for visually separating layers which would otherwise be drawn at the same level. 
+`order` applies a z-offset to the style, to visually separate layers which would otherwise be drawn at the same level.
+
+For instance: OpenStreetMap data does not specify a height or altitude for earth and road data. In order for roads to be consistently drawn over earth areas, they must be offset.
+
 #### `color`
 - RGB: `[.245, .110, .656]`
 - web colors: `red`
@@ -39,6 +45,11 @@ Allowed values:
 - JavaScript functions which return a number: `function() { return (scene.zoom); }`
 
 Defines the `width` of a line or outline.
+
+#### `interactive`
+- `True` or `False`, or any function which returns either value.
+
+When `True` this value triggers functionality defined in style.js. Currently this defaults to Tangram's "[feature selection]" behavior.
 
 #### `outline`
 This special `outline` property can have any of the above properties. It will inherit properties only from parent `outline` elements.
