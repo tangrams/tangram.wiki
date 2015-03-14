@@ -4,9 +4,9 @@
 
 [[Scene file]]  
 [[Datasources]]  
-[[Lights]]  
+[[Lights|Overview: Lights]]  
 [[Cameras]]  
-[[Materials]]  
+[[Materials|Overview: Materials]]  
 [[Shaders]]  
 
 **Reference**
