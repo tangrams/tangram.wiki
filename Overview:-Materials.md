@@ -1,4 +1,4 @@
-Materials describe how an object responds to illumination by [*lights*](../lights/). Lights can emit *diffuse*, *ambient*, or *specular* light terms, and the properties of a material describe how (or whether) an object will reflect those terms.
+Materials describe how an object responds to illumination by lights. Lights can emit ***diffuse***, ***ambient***, or ***specular*** light terms, and the properties of a material describe how (or whether) an object will reflect those terms.
 
 The most common material properties control the reflection of those three terms, and share their names:
 
@@ -73,7 +73,7 @@ material:
 
 
 ###`emission`
-This color parameter ignores all lights, as though the object is glowing with this color (although it is not a true light source, so it will not illuminate neighboring objects). By default, it is set to `emission: 0`
+When an `emission` color is set, the object will take on that color independent of any lights, including ambient, as though it is glowing (although it will not illuminate neighboring objects, as it is not a true light source). By default, it is set to `emission: 0`.
 
 ```yaml
 lights:
@@ -95,7 +95,7 @@ material:
 
 ## Textures
 
-These material properties can be controlled with great detail when used with ***texture maps***. 
+Material properties can be controlled with pixel-level detail when used with ***texture maps***. 
 
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/earth.png)
 
