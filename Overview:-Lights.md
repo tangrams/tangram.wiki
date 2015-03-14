@@ -3,7 +3,7 @@ Tangram uses a basic lighting system, in which **light** from light sources inte
 First, a bit about *light terms*.
 
 ## Light terms
-Tangram's lighting model is based on the Blinn-Phong shading model used in OpenGL 2.0, which involves three *light terms*: *diffuse*, *specular*, and *ambient*. 
+Tangram's lighting model is based on the Blinn-Phong shading model used in OpenGL 2.0, which involves three *light terms*: ***diffuse***, ***specular***, and ***ambient***. 
 
 * *Diffuse*: this is light that comes from a light source, hits a surface, and scatters in all directions. This is what is usually understood as the visible color.
 
@@ -16,12 +16,13 @@ Tangram's lighting model is based on the Blinn-Phong shading model used in OpenG
 
 ##Materials
 
-The way the lights affect the appearance of an object also depends on the properties of the object's material.
+The way lights affect the appearance of an object also depends on the object's ***material***.
 
-Each material can define *diffuse*, *specular*, and *ambient* properties, which determine how much the material will reflect each kind of light.
+A material can define *diffuse*, *specular*, and *ambient* properties, which determine how much the material will reflect each kind of light.
 
 So in order to get high specular we need a material with high specular values too; ambient light will only reflect from a material with an ambient property, and diffuse light bounces off of a diffuse material.
 
+[[Read more about our materials system here|Overview: Materials]].
 ## Additive lighting
 
 Physics class refresher: In the RGB additive color model, all colors are made up of some proportion of red, green and blue.
@@ -61,7 +62,7 @@ Note that we're using a single point light which emits all three light terms.
 
 ## Light types
 
-Tangram currently defines four ***light types***: ***directional***, ***ambient***, ***point***, and ***spotlight***. Except for the ambient light, they can all emit all three lighting terms, and are often useful in combination.
+Tangram currently defines four light types: ***directional***, ***ambient***, ***point***, and ***spotlight***. Except for the ambient light, they can all emit all three lighting terms, and are often useful in combination.
 
 ### Directional Light
 
@@ -101,7 +102,7 @@ Point lights act like a light bulb in a scene, casting rays in all directions fr
 ####origin
 Origin can be specified as relative to three different spaces: *world*, *camera*, and *ground*: (try each demo to see the difference):
 
-- in *world space*, the light position is relative to a point on the map:
+- In *world space*, the light position is relative to a point on the map:
 
     ```yaml
         type: point
@@ -113,7 +114,7 @@ Origin can be specified as relative to three different spaces: *world*, *camera*
 ```
 [ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/lights/ex-pointlight-00.png) ](http://tangrams.github.io/tangram-docs-assets/?lights/ex-pointlight-00.yaml)
     
-- in *camera space*, the position is relative to the camera:
+- In *camera space*, the position is relative to the camera:
 
     ```yaml
         type: point
@@ -125,7 +126,7 @@ Origin can be specified as relative to three different spaces: *world*, *camera*
 ``` 
 [ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/lights/ex-pointlight-01.png) ](http://tangrams.github.io/tangram-docs-assets/?lights/ex-pointlight-01.yaml)
    
-- *ground space* is the same as camera space, but the height of the light is specified from the ground:
+- *Ground space* is the same as camera space, but the height of the light is specified relative to the ground:
 
     ```yaml
         type: point
