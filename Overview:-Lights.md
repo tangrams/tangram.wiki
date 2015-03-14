@@ -1,5 +1,3 @@
-# Overview: Lights
-
 Tangram uses a basic lighting system, in which **light** from light sources interacts with **materials** defined on objects. We have implemented a number of *light types* including *point lights*, *directional lights*, and *ambient lights*.
 
 First, a bit about *light terms*.
