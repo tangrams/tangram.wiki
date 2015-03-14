@@ -179,7 +179,7 @@ Each `texture` can also have the following properties:
 
 The ***`normal`*** of a geometrical object is a three-dimensional vector describing the direction that it is considered to be facing. The direction that a 3D triangle is facing may seem obvious, but most 3D engines allow a more flexible model, which is useful in many situations. 
 
-Tangram's polygon model assigns normals to the vertices at the corners of a polygon when the geometry is constructed, and these values are interpolated across the face of the polygon to get the normal at any given point. This information is used as part of the diffuse and specular [*lighting*](../lights/) calculations.
+Tangram's polygon model assigns normals to the vertices at the corners of a polygon when the geometry is constructed, and these values are interpolated across the face of the polygon to get the normal at any given point. This information is used as part of the diffuse and specular lighting calculations.
 
 The `material` implementation allows you to modify these normals with a "normal map" `texture`, using the `mapping` modes `uv`, `planar`, or `triplanar`. This can produce the illusion of far greater detail than exists in the model itself.
 
