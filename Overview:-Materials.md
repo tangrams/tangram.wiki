@@ -120,7 +120,7 @@ UV mapping is related to the size and proportions of the geometry. With this met
 ```yaml
 material:
     diffuse:
-        texture: /doc/material/grid.jpg
+        texture: ./material/grid.jpg
         mapping: uv
 ```
 [ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/ex-uv.png) ](http://tangrams.github.io/tangram-docs-assets/?material/ex-uv.yaml#19/40.70533/-74.00975)
@@ -131,7 +131,7 @@ Planar mapping uses only 2D world coordinates. As you can see the pattern is con
 ```yaml
 material:
     diffuse:
-        texture: /doc/material/grid.jpg
+        texture: /material/grid.jpg
         mapping: planar
         scale: 0.01
 ```
@@ -144,7 +144,7 @@ This is similar to `planar`, but along all three world-space axes. Where a face 
 ```yaml
 material:
     diffuse:
-        texture: /doc/material/grid.jpg
+        texture: /material/grid.jpg
         mapping: triplanar
         scale: 0.01
 ```
@@ -161,7 +161,7 @@ In this example, all polygons which face straight toward the camera will be give
 ```yaml
 material:
     diffuse:
-        texture: /doc/material/sem.jpg
+        texture: /material/sem.jpg
         mapping: spheremap
 ```
 
@@ -192,7 +192,7 @@ And here is the normal map assigned with the `uv` mapping to the building layer:
 ```yaml
 material:
     normal:
-        texture: /doc/material/rock.jpg
+        texture: /material/rock.jpg
         mapping: uv
     ambient: 0.8
     diffuse: 1
@@ -211,7 +211,7 @@ This example modifies the normal values of the water layer with a glsl `shader`,
 material:
     ambient: .7
     diffuse:
-        texture: /doc/material/sky.jpg
+        texture: /material/sky.jpg
         mapping: spheremap
 shaders:
     transforms:
