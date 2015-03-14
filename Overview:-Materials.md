@@ -1,5 +1,3 @@
-# Material
-
 Materials describe how an object responds to illumination by [*lights*](../lights/). Lights can emit *diffuse*, *ambient*, or *specular* light terms, and the properties of a material describe how (or whether) an object will reflect those terms.
 
 The most common material properties control the reflection of those three terms, and share their names:
