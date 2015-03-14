@@ -16,7 +16,7 @@ Here are a few demos of the library in action:
 
 These pages offer an introduction to the concepts behind Tangram:
 
-- The [[Scene file]]
+- The [[Scene File]]
 - [[Datasources]]
 - [[Overview: Lights]]
 - [[Cameras]]
