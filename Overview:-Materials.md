@@ -110,8 +110,6 @@ material:
 ###Mapping
 When using a texture, you must specify one of four `mapping` modes, which determine the method used to apply the texture to an object. In every case, texture coordinates are applied to the vertices of the geometry, and the image is drawn according to those coordinates. 
 
-There are four `mapping` modes:
-
 ### `mapping: uv`
 UV mapping is related to the size and proportions of the geometry. With this method, a bounding box is applied to contiguous surfaces, and texture coordinates are applied to the corners of the bounding box. In the following example, [this grid image](grid.jpg) is applied to each polygon. On larger shapes, the UVs are tiled, resulting in a tiled image.
 
@@ -177,9 +175,9 @@ Each `texture` can also have the following properties:
 
 ### Normals
 
-The ***`normal`*** of a geometrical object is a three-dimensional vector describing the direction that it is considered to be facing. The direction that a 3D triangle is facing may seem obvious, but most 3D engines allow a more flexible model, which is useful in many situations. 
+The `normal` of a polygon is a three-dimensional vector describing the direction that it is considered to be facing. The direction that a 3D plane is facing may seem obvious, but most 3D engines allow a polygon's apparent direction to be changed without modifying the geometry, which is useful in many situations. 
 
-Tangram's polygon model assigns normals to the vertices at the corners of a polygon when the geometry is constructed, and these values are interpolated across the face of the polygon to get the normal at any given point. This information is used as part of the diffuse and specular lighting calculations.
+Tangram's polygon model assigns normals to the vertices at the corners of a polygon when the geometry is constructed, and these values are interpolated across the face of the polygon to calculate the normal at any given point. This information is used as part of the diffuse and specular lighting calculations.
 
 The `material` implementation allows you to modify these normals with a "normal map" `texture`, using the `mapping` modes `uv`, `planar`, or `triplanar`. This can produce the illusion of far greater detail than exists in the model itself.
 
