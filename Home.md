@@ -18,6 +18,7 @@ These pages offer an introduction to the concepts behind Tangram:
 
 - The [[Scene File]]
 - [[Datasources]]
+- [[Filters]]
 - [[Overview: Lights]]
 - [[Cameras]]
 - [[Overview: Materials]]
