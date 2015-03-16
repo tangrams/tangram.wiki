@@ -15,7 +15,7 @@ cameras:
 ```
 
 ### Camera names
-Required string. Can be anything except the [[reserved keywords]]. No default.
+Required _string_. Can be anything except the [[reserved keywords]]. No default.
 
 ```yaml
 cameras:
@@ -50,7 +50,7 @@ position: [-73.97297501564027, 40.76434821445407]
 ```
 
 ###`zoom`
-Optional int. Default: `15`
+Optional `int`. Default: `15`
 
 Sets the zoom level of the view, in standard Web Mercator zoom levels.
 
@@ -62,17 +62,17 @@ Sets the camera which provides the active view in the map. Defaults to `true`. I
 ##`perspective` camera parameters
 
 ###`focal length`
-Optional [[number]], or [[stops]]. Defaults to `1`. Unitless.
+Optional `number` or `[[stops]]`. Defaults to `1`. Unitless.
 
 Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Higher values = more exaggeration.
 
 ###`vanishing point`
-Optional [[[number]], [[number]]]. Defaults to `[0, 0]`. Optional units: `px` or `m`. Defaults to `px`.
+Optional `[number, number]`. Defaults to `[0, 0]`. Optional units: `px` or `m`. Defaults to `px`.
 
 Sets the apparent perspective origin, in pixels from the center of the screen.
 
 ###`fov`
-Optional [[number]]. Defaults to `90`
+Optional `[number]`. Defaults to `90`
 
 Sets the "field of view" of the camera, in degrees.
 
@@ -89,7 +89,7 @@ isometric-cam:
         axis: [1, .5]
 ```
 ###`zoom`
-Optional int. Default: `15`
+Optional _int_. Default: `15`
 
 Sets the zoom level of the view, in standard Web Mercator zoom levels.
 
