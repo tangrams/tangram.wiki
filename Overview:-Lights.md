@@ -84,7 +84,7 @@ lights:
 
 This light casts a global ambient light into the scene. 
 
-Because ambient lights cast light equally from every direction, they they tend to flatten the appearance of 3D geometry. You can think of them as a "flat" light, and are useful for 2D maps, and for situations where color fidelity is important. 
+Because ambient lights cast light equally from every direction, they tend to flatten the appearance of 3D geometry. You can think of them as a "flat" light, and are useful for 2D maps, and for situations where color fidelity is important. 
 
 ```yaml
 lights:
