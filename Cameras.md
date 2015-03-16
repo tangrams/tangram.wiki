@@ -1,6 +1,6 @@
 *This is the technical documentation for Tangram's cameras. For a conceptual overview of the camera system, see [[Overview: Cameras]].*
 
-###`Cameras`
+####`Cameras`
 
 The `cameras` element is a required top-level element in the [[scene file]].
 Cameras have only one sub-element: the *camera name*.
@@ -28,7 +28,7 @@ cameras:
 ```
 ## shared camera parameters
 
-###`type`
+####`type`
 Required _string_. One of `perspective`, `isometric`, or `flat`. No default.
 ```yaml
 cameras:
@@ -40,7 +40,7 @@ cameras:
         type: flat
 ```
 
-###`position`
+####`position`
 Optional parameter. `Obj` or `[number, number]`. Defaults to `[-74.00976419448854,40.70532700869127]`, the southern tip of Manhattan.
 
 Sets the longitude and latitude of the camera, in degrees.
@@ -49,36 +49,36 @@ position: { lng: -73.97297501564027, lat: 40.76434821445407 }
 position: [-73.97297501564027, 40.76434821445407]
 ```
 
-###`zoom`
+####`zoom`
 Optional _int_. Default: `15`
 
 Sets the zoom level of the view, in standard Web Mercator zoom levels.
 
-###`active`
+####`active`
 Optional _boolean_. `true` or `false`. Default: `true`.
 
 Sets the camera which provides the active view in the map. Defaults to `true`. If multiple cameras are active, the first one defined in the scene file will take precedence.
 
 ##`perspective` camera parameters
 
-###`focal length`
+####`focal length`
 Optional _number_ or _[[stops]]_. Defaults to `1`. Unitless.
 
 Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Higher values = more exaggeration.
 
-###`vanishing point`
+####`vanishing point`
 Optional _[number, number]_. Defaults to `[0, 0]`. Optional units: `px` or `m`. Defaults to `px`.
 
 Sets the apparent perspective origin, in pixels from the center of the screen.
 
-###`fov`
+####`fov`
 Optional _number_. Defaults to `90`
 
 Sets the "field of view" of the camera, in degrees.
 
 ##`isometric` camera parameters
 
-###`axis`
+####`axis`
 Optional _[number, number]_. Default: `[0,1]`
 
 Sets the axis and amount of the isometric camera's perspective, which controls which direction and scale of extruded objects' apparent height. In [x, y]. A value of `1` roughly equals a scale of 100%. Larger values produce more scaling.
@@ -88,10 +88,6 @@ isometric-cam:
         type: isometric
         axis: [1, .5]
 ```
-###`zoom`
-Optional _int_. Default: `15`
-
-Sets the zoom level of the view, in standard Web Mercator zoom levels.
 
 ##`flat` camera parameters
 
