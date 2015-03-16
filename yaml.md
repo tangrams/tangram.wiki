@@ -8,7 +8,7 @@ YAML supports two kinds of syntax when writing nested objects: _whitespace synta
 
 ####whitespace syntax
 
-_Whitespace syntax_ requires that each level of an object be indented with 4 spaces. It is relatively easy to read, though it typically takes up more space.
+_Whitespace syntax_ requires that each level of an object be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it typically takes up more space.
 
 ```yaml
 object:
