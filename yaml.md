@@ -155,4 +155,4 @@ Bear in mind that in multi-line strings, pound signs lose their ability to comme
 
 # JSON compatibility
 
-YAML is officially a subset of JSON, which makes conversion between the two formats a cinch.
+YAML's capabilities are officially a superset of JSON, which makes conversion between the two formats a cinch.
