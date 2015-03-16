@@ -79,9 +79,9 @@ object: { attribute:
 You don't have to specify data types, YAML calls 'em like it sees 'em, and passes those typed values along to wherever they're going:
 
 ```yaml
-5 # that's an _int_.
-5.2 # that's a _float_.
-duck # string
+5 # that's an int.
+5.2 # that's a float.
+duck # obviously a string
 5.2 ducks # mixed-type => string
 [1.0, .5, .75] # array of floats (aka a parade)
 ```
