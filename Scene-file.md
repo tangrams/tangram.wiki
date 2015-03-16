@@ -1,4 +1,4 @@
-The scene file is a YAML document which organizes all of the elements that make up your map. YAML is a data format similar in many ways to JSON or XML, but it has a few unique features which we thought made it friendly and easy to use for our purposes.
+The scene file is a [YAML](http://en.wikipedia.org/wiki/YAML) document which organizes all of the elements that make up your map. YAML is a data format similar in many ways to JSON, but it has a few unique features which we thought made it friendly and easy to use for our purposes.
 
 Here's a very simple scene file:
 
