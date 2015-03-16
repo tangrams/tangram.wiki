@@ -76,16 +76,24 @@ object: { attribute:
 
 # duck typing
 
-You don't have to specify data types, YAML calls 'em like it sees 'em:
+You don't have to specify data types, YAML calls 'em like it sees 'em, and passes those typed values along to wherever they're going:
 
 ```yaml
 5 # that's an _int_.
 5.2 # that's a _float_.
 duck # string
 5.2 ducks # mixed-type => string
+[1.0, .5, .75] # array of floats (aka a parade)
 ```
 
 ####Code? Code!
+We look for strings starting with `function` and pass those to the style builder as JavaScript.
+```yaml
+# Single-line Javascript example:
+style:
+    color: [0.5, 0.5, 0.5]
+    width: function () { return 2.5 * Math.log(zoom); }
+```
 
 # multiline strings
 
@@ -119,14 +127,16 @@ style:
         }
 
 # GLSL Example:
-styles:
-    colorbleed:
-        extends: polygons
-        shaders:
-            blocks:
-                color: |
-                    //color .rgb += lighting * vec3(gl_FragCoord.x / u_resolution.x, 0.0, gl_FragCoord.y / u_resolution.y);
-
+elevator:
+    extends: polygons
+    animated: true
+    shaders:
+        blocks:
+            position: |
+                // Elevator buildings
+                if (position.z > 0.01) {
+                    position.z *= (sin(position.z + u_time) + 1.0);
+                }
 ```
 # Comments
 
@@ -145,4 +155,4 @@ Bear in mind that in multi-line strings, pound signs lose their ability to comme
 
 # JSON compatibility
 
-YAML's capabilities are officially a superset of JSON, which makes conversion between the two formats a cinch.
+YAML is officially a subset of JSON, which makes conversion between the two formats a cinch.
