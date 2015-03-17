@@ -10,10 +10,10 @@ sources:
 
 layers:
     earth:
-        data: { source: osm, layer: earth }
+        data: { source: osm }
         style: { order: 0, color: green }
     water:
-        data: { source: osm, layer: water }
+        data: { source: osm }
         style: { order: 1, color: blue }
 ```
 
