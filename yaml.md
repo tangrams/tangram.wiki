@@ -97,7 +97,7 @@ style:
 
 # multiline strings
 
-One of the main reasons we chose YAML was its ability to handle multi-line strings with a minimum of fuss. In _whitespace syntax_ only, start an attribute's value with a "pipe" character (`|`) followed by a newline, and everything that isn't indented _less_ after that will be treated as a single string value, newlines included:
+One of the reasons we chose YAML is its ability to handle multi-line strings with a minimum of fuss. In _whitespace syntax_ only, start an attribute's value with a "pipe" character (`|`) followed by a newline, and everything that isn't indented _less_ after that will be treated as a single string value, newlines included:
 
 ```yaml
 object:
@@ -115,7 +115,7 @@ object:
                         or less.
 ```
 
-The major reason we like this is that it lets us put code straight into an attribute value, and it still looks like code:
+This lets us put code straight into an attribute value, and it still looks like code:
 
 ```yaml
 # Multi-line Javascript example:
