@@ -25,7 +25,7 @@ cameras:
     lock-off:
         type: perspective
 ```
-## shared camera parameters
+## Common camera parameters
 
 ####`type`
 Required _string_. One of `perspective`, `isometric`, or `flat`. No default.
