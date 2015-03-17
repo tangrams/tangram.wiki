@@ -2,8 +2,7 @@
 
 ####`Cameras`
 
-The `cameras` element is a required top-level element in the [[scene file]].
-Cameras have only one sub-element: the *camera name*.
+The `cameras` element is a required top-level element in the [[scene file]]. Individual cameras are defined by a *camera name* under this element.
 ```yaml
 cameras:
     camera1:
