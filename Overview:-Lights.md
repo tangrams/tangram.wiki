@@ -1,9 +1,9 @@
 Tangram uses a common computer graphics lighting system, in which **light** from light sources interacts with **materials** defined on objects. We have implemented a number of *light types* including *point lights*, *directional lights*, and *ambient lights*.
 
-First, a bit about *light terms*.
+First, a bit about *light components*.
 
-## Light terms
-Tangram's lighting model is based on the Blinn-Phong shading model used in OpenGL 2.0, which involves three *light terms*: ***diffuse***, ***specular***, and ***ambient***. 
+## Light components
+Tangram's lighting model is based on the Blinn-Phong shading model used in OpenGL 2.0, which involves three *light components*: ***diffuse***, ***specular***, and ***ambient***. (These are sometimes called *terms*, as they are literally separate terms in the lighting equation.)
 
 * *Diffuse*: this is light that comes from a light source, hits a surface, and scatters in all directions. This is what is usually understood as the visible color.
 
@@ -33,11 +33,11 @@ White light is the combination of pure red, green, and blue, and includes all co
 
 (Black light only illuminates ravers, and is not included in the Blinn-Phong shading model.)
 
-Object materials define the colors of objects, per shading term. For example, a white diffuse light will illuminate a red diffuse material; a red diffuse light shining on a white diffuse surface will produce the same effect. Think of them as emittors and receptors.
+Object materials define the colors of objects, per shading component. For example, a white diffuse light will illuminate a red diffuse material; a red diffuse light shining on a white diffuse surface will produce the same effect. Think of them as emittors and receptors.
 
-In the Blinn-Phong model, the separate light terms are also additive. Importantly, a single material can define all three properties, and they can all interact together.
+In the Blinn-Phong model, the separate light components are also additive. Importantly, a single material can define all three properties, and they can all interact together.
 
-####Example: colored light terms
+####Example: colored light components
 
 Let's analyze the following example of a pure white material lit with green diffuse, blue specular, and red ambient light:
 
@@ -58,11 +58,11 @@ lights:
 
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/lights/example.png)
 
-Note that we're using a single point light which emits all three light terms.
+Note that we're using a single point light which emits all three light components.
 
 ## Light types
 
-Tangram currently defines four light types: ***directional***, ***ambient***, ***point***, and ***spotlight***. Except for the ambient light, they can all emit all three lighting terms, and are often useful in combination.
+Tangram currently defines four light types: ***directional***, ***ambient***, ***point***, and ***spotlight***. Except for the ambient light, they can all emit all three lighting components, and are often useful in combination.
 
 ### Directional Light
 
