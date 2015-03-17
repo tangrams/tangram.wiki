@@ -177,82 +177,58 @@ lights:
 
 #### `direction`
 
-This is the same as the _[directional light](#directional light properties)_'s `position` property.
+This is the same as the _[directional light](#directional-light-properties)_'s `direction` property.
 
 #### `position`
 
-This is the same as the _point light_'s `position` property.
+This is the same as the _[point light](#point-light-properties)_'s `position` property.
 
 #### `origin`
 
-This is the same as the _point light_'s `origin` property.
+This is the same as the _[point light](#point-light-properties)_'s `origin` property.
 
 ### `radius`
 
-Optional number or range of `number` or `[ inner_number, outer_number]`. Default to `null`
-
-```yaml
-lights:
-    light1:
-        type: spotlight
-        direction: [0, 1, -.5]
-				position: [0, 0, 300]
-				origin: ground
-        diffuse: white
-        ambient: .3
-				radius: 700
-```
+This is the same as the _[point light](#point-light-properties)_'s `radius` property.
 
 ### `attenuation`
 
-Optional `number`. Default to `1`
-
-```yaml
-lights:
-    light1:
-        type: spotlight
-        direction: [0, 1, -.5]
-				position: [0, 0, 300]
-				origin: ground
-        diffuse: white
-        ambient: .3
-				radius: 700
-				attenuation: 0.2
-```
+This is the same as the _[point light](#point-light-properties)_'s `attenuation` property.
 
 ### `angle`
 
-Optional `number`. Default to `20`.
+Optional _number_, in degrees. Defaults to `20`.
+
+Sets the width of the spotlight's beam.
 
 ```yaml
 lights:
     light1:
         type: spotlight
         direction: [0, 1, -.5]
-				position: [0, 0, 300]
-				origin: ground
-        diffuse: white
-        ambient: .3
-				radius: 700
-				attenuation: 0.2
-				angle: 45
+        position: [0, 0, 300]
+        origin: ground
+        radius: 700
+        angle: 45
 ```
 
 ### `exponent`
 
-Optional `number`. Defaults to `0.2`.
+Optional _number_. Defaults to `0.2`.
+
+This parameter sets the exponent of the spotlight's fallof, from the center of the beam to the edges. Higher values will give a sharper spotlight.
 
 ```yaml
 lights:
     light1:
         type: spotlight
         direction: [0, 1, -.5]
-				position: [0, 0, 300]
-				origin: ground
+        position: [0, 0, 300]
+        origin: ground
         diffuse: white
         ambient: .3
-				radius: 700
-				attenuation: 0.2
-				angle: 45
-				exponent: 10.
+        radius: 700
+        attenuation: 0.2
+        angle: 45
+        exponent: 10.
 ```
