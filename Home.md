@@ -17,11 +17,22 @@ Here are a few demos of the library in action:
 These pages offer an introduction to the concepts behind Tangram:
 
 - The [[Scene File]]
-- [[Datasources]]
-- [[Filters]]
-- [[Overview: Lights]]
-- [[Cameras]]
-- [[Overview: Materials]]
-- [[Shaders]]
+- [[Datasources|Overview: Datasources]]
+- [[Filters|Overview: Filters]]
+- [[Lights|Overview: Lights]]
+- [[Cameras|Overview: Cameras]]
+- [[Materials|Overview: Materials]]
+- [[Shaders|Overview: Shaders]]
 
 ### Technical Reference
+
+These pages list the objects and parameters of the scene file, as well as their acceptable values.
+
+- [[YAML]]
+- [[Cameras]]
+- [[Lights]]
+- [[Styles]]
+- [[Layers]]
+- [[Styling rules]]
+- [[Shaders]]
+- The [[JavaScript API]]
