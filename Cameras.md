@@ -1,5 +1,12 @@
 *This is the technical documentation for Tangram's cameras. For a conceptual overview of the camera system, see [[Overview: Cameras]].*
 
+####Contents:  
+[cameras](#cameras): [camera names](#camera-names)  
+[common camera parameters](#common-camera-parameters): [type](#name), [position](#position), [zoom](#zoom), [active](#active)  
+[perspective camera parameters](#perspective-camera-parameters): [focal length](#focal-length), [vanishing point](#vanishing-point), [fov](#fov)  
+[isometric camera parameters](#isometric-camera-parameters): [axis](#axis)  
+[flat camera parameters](#flat-camera-parameters)
+
 ####`Cameras`
 
 The `cameras` element is a required top-level element in the [[scene file]]. Individual cameras are defined by a *camera name* under this element.
@@ -25,7 +32,7 @@ cameras:
     lock-off:
         type: perspective
 ```
-## Common camera parameters
+## common camera parameters
 
 ####`type`
 Required _string_. One of `perspective`, `isometric`, or `flat`. No default.
