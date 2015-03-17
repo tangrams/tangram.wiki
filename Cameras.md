@@ -57,9 +57,9 @@ Sets the zoom level of the view, in standard Web Mercator zoom levels.
 ####`active`
 Optional _boolean_. `true` or `false`. Default: `true`.
 
-Sets the camera which provides the active view in the map. Defaults to `true`. If multiple cameras are active, the first one defined in the scene file will take precedence.
+Sets the camera which provides the active view in the map. If multiple cameras are active, the camera defined first in the scene file will take precedence.
 
-##`perspective` camera parameters
+##perspective camera parameters
 
 ####`focal length`
 Optional _number_ or _[[stops]]_. Defaults to `1`. Unitless.
@@ -76,7 +76,7 @@ Optional _number_. Defaults to `90`
 
 Sets the "field of view" of the camera, in degrees.
 
-##`isometric` camera parameters
+##isometric camera parameters
 
 ####`axis`
 Optional _[number, number]_. Default: `[0,1]`
@@ -89,6 +89,6 @@ isometric-cam:
         axis: [1, .5]
 ```
 
-##`flat` camera parameters
+##flat camera parameters
 
 The `flat` camera has no unique parameters.
