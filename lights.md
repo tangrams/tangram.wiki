@@ -41,20 +41,9 @@ lights:
 
 ## Common light parameters
 
-#### `diffuse`
-
-Optional parameter. _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `[1.0, 1.0, 1.0]`.
-
-```yaml
-lights:
-    light1:
-        type: point
-        diffuse: white
-```
-
 #### `ambient`
 
-Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Defaults to the value of `diffuse`.
+Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Defaults to `0`.
 
 ```yaml
 lights:
@@ -64,9 +53,20 @@ lights:
         ambient: .3
 ```
 
+#### `diffuse`
+
+Optional parameter. _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `1`.
+
+```yaml
+lights:
+    light1:
+        type: point
+        diffuse: white
+```
+
 #### `specular`
 
-Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Default is `null`.
+Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Default is `0`.
 
 ```yaml
 lights:
