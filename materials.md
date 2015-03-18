@@ -1,8 +1,8 @@
 *This is the technical documentation for Tangram’s materials. For a conceptual overview of the material system, see [[Overview: Materials]].*
 
-# `material`
+#### `material`
 
-The `material` element is defined per [[styles]].
+Optional parameter. Begins a material block under a named [[style|styles]].
 
 ```yaml
 styles:
@@ -17,7 +17,7 @@ styles:
 
 ## `material` properties
 
-### `diffuse`
+#### `diffuse`
 
 Optional parameter. _color_ ( _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `[1.0, 1.0, 1.0]`) or _texture parameters_ (see bellow). Defaults to the geometry `color` value. 
 
