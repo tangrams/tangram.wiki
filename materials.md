@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram’s lights. For a conceptual overview of the lighting system, see [[Overview: Materials]].*
+*This is the technical documentation for Tangram’s materials. For a conceptual overview of the material system, see [[Overview: Materials]].*
 
 # `material`
 
