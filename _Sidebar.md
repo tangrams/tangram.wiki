@@ -14,7 +14,7 @@
 
 [[yaml]]  
 [[cameras]]  
-[[lights]]
+[[lights]]   
 [[materials]]  
 [[styles]]  
 [[layers]]  
