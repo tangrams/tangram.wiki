@@ -77,18 +77,6 @@ lights:
         specular: ‘#FFFF99’
 ```
 
-#### `shininess`
-Optional _number_. Defaults to `0.2`. Sets the exponent of the specular calculation, which controls the size of the specular highlight; larger values result in smaller highlights. Only takes effect if `specular` is set.
-
-```yaml
-lights:
-    light1:
-        type: point
-        diffuse: white
-        specular: white
-        shininess: 2.0
-```
-
 ## Directional light properties
 
 #### `direction`
