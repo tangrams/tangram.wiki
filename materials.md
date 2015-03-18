@@ -73,7 +73,7 @@ styles:
 
 #### `normal`
 
-Optional _object_. `{ texture: url, mapping: mapping-type }`. All the _texture parameters_ apply to this property (see below) except `spheremap` mode. No default.
+Optional parameter. Begins a `normal` texture block. Requires `texture` and `mapping` parameters. All the mapping parameters may be applied to this object except `mapping: spheremap`. No default.
 
 ```yaml
 styles:
@@ -113,6 +113,8 @@ styles:
 #### `mapping`
 Require _string_. `uv`, `planar`, `triplanar`, `spheremap`. Defaults to `spheremap`.
 
+`spheremap` does not work with `normal` maps.
+
 ```yaml
 styles:
     wall:
@@ -149,7 +151,7 @@ styles:
 
 Optional _number_ or _3D vector_. `number` or `[r,g,b]`. Defaults to `1`.
 
-Multiplies the effect of the texture.
+This value is a multiplier on the effect of the texture – can be thought of as the texture's opacity.
 
 ```yaml
 styles:
