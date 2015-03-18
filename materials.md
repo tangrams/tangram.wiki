@@ -15,7 +15,7 @@ styles:
             specular: white
 ```
 
-## `material` properties
+## material properties
 
 #### `diffuse`
 
