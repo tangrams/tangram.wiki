@@ -59,7 +59,7 @@ styles:
 ```
 
 ####`shaders`
-Optional _string_. Begins the shaders definition object. For more on materials, see the [[shaders|shaders technical reference]].
+Optional _string_. Begins the shaders definition object. For more on materials, see the [[shaders technical reference|shaders]].
 
 ```yaml
 styles:
@@ -71,7 +71,7 @@ styles:
 ```
 
 ####`material`
-Optional parameter. Starts a material definition block. For more on materials, see the [[materials|materials technical reference]].
+Optional parameter. Starts a material definition block. For more on materials, see the [[materials technical reference|materials]].
 
 ```yaml
 styles:
