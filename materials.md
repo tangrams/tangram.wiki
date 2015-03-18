@@ -17,17 +17,6 @@ styles:
 
 ## `material` properties
 
-### `ambient` 
-Optional parameter. _color_ ( _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `[1.0, 1.0, 1.0]`) or _texture parameters_ (see bellow). Defaults to the `diffuse` value. 
-
-```yaml
-styles:
-    surface:
-        extends: polygons
-        material:
-            ambient: .7
-```
-
 ### `diffuse`
 
 Optional parameter. _color_ ( _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `[1.0, 1.0, 1.0]`) or _texture parameters_ (see bellow). Defaults to the geometry `color` value. 
@@ -40,7 +29,19 @@ styles:
             diffuse: red 
 ```
 
-### `specular`
+
+#### `ambient` 
+Optional parameter. _color_ ( _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `[1.0, 1.0, 1.0]`) or _texture parameters_ (see bellow). Defaults to the `diffuse` value. 
+
+```yaml
+styles:
+    surface:
+        extends: polygons
+        material:
+            ambient: .7
+```
+
+#### `specular`
 
 Optional parameter. _color_ ( _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `[1.0, 1.0, 1.0]`) or _texture parameters_ (see bellow). Defaults to `0`.
 
@@ -55,7 +56,7 @@ styles:
             shininess: 2.0
 ```
 
-### `shininess`
+#### `shininess`
 
 Optional _number_. Defaults to `0.2`.
 
@@ -70,9 +71,9 @@ styles:
             shininess: 2.0
 ```
 
-### `normal`
+#### `normal`
 
-Optional _obj_. `normal:{ texture: image_url.jpg, mapping: uv }`. All the texture parameters apply to this property (see bellow) except `spheremap` mode. Default to `null`.
+Optional _object_. `{ texture: url, mapping: mapping-type }`. All the _texture parameters_ apply to this property (see below) except `spheremap` mode. No default.
 
 ```yaml
 styles:
@@ -84,19 +85,19 @@ styles:
             specular: [0.2,0,0]
             shininess: 0.1
             normal:
-                texture: materials/briks.png
+                texture: materials/bricks.png
                 mapping: uv
                 scale: 2.0
                 amount: 0.8
 ```
 
-## Texture parameters
+### Texture parameters
 
-`ambient`, `diffuse` and `specular` properties could be define with a texture map instead of a color for that you need to set the `texture` url path and `mapping` mode
+`ambient`, `diffuse` and `specular` properties can be defined with a texture map instead of a color. for that you need to set the `texture` url path and `mapping` mode
 
-### `texture`
+#### `texture`
 
-Require _string_. `"complete/texture/url.png"`. No default.
+Optional _string_, defining a _path_ `"complete/texture/url.png"`. No default.
 
 ```yaml
 styles:
@@ -109,8 +110,8 @@ styles:
                 mapping: spheremap
 ```
 
-### `mapping`
-Require _string_. `uv`, `planar`, `triplanar`, `spheremap`. Defaults to `spheremap`
+#### `mapping`
+Require _string_. `uv`, `planar`, `triplanar`, `spheremap`. Defaults to `spheremap`.
 
 ```yaml
 styles:
@@ -125,9 +126,11 @@ styles:
             specular: .1
 ```
 
-### `scale`
+#### `scale`
 
-Optative _number_ or _2D vector_. `number` or `[x,y]`. Defaults to `[1,1]`
+Optional _number_ or _2D vector_. `number` or `[x,y]`. Defaults to `[1,1]`.
+
+Sets a scaling value for the texture.
 
 ```yaml
 styles:
@@ -142,9 +145,11 @@ styles:
             specular: .1
 ```
 
-### `amount`
+#### `amount`
 
-Optative _number_ or _3D vector_. `number` or `[r,g,b]`. Defaults to `1`
+Optional _number_ or _3D vector_. `number` or `[r,g,b]`. Defaults to `1`.
+
+Multiplies the effect of the texture.
 
 ```yaml
 styles:
