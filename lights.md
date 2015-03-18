@@ -23,6 +23,8 @@ lights:
         type: point
 ```
 
+## Common light parameters
+
 #### `type`
 
 Required _string_. One of `ambient`, `directional`, `point`, or `spotlight`. No default.
@@ -38,8 +40,6 @@ lights:
     light4:
         type: spotlight
 ```
-
-## Common light parameters
 
 #### `ambient`
 
