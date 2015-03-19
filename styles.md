@@ -78,6 +78,5 @@ styles:
     landuse:
         extends: polygons
         material:
-            blocks:
             ...
 ```
