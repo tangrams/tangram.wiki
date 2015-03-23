@@ -1,11 +1,11 @@
 *This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see [[Overview: Styles]].*
 
 ####`style`
-The `style` element is a required element in the [[layer]] and [[sublayer|layer#sublayers]] elements. It defines the beginning of a style block.There can be only one `style` per `layer` or sublayer.
+The `style` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a style block. There can be only one `style` per `layer` or sublayer.
 
 Rules defined in `style` blocks will descend into any sublayers.
 
-*Note*: This is not to be confused with the [[styles]] element, which is a top-level element in the scene file used to define _materials_ and _shaders_.
+*Note*: This is not to be confused with the [[styles]] element, which is a top-level element in the scene file used to define [[materials]] and [[shaders]].
 
 ```yaml
 layers:
