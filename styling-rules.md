@@ -131,9 +131,45 @@ layers:
 ```
 
 ####`outline`
-Optional element. Defines the start of an outline style block.
+Optional element. Defines the start of an outline style block. See [[#outline-parameters]].
 
 Can take the `style` parameters `color` and `width`, as defined above.
+
+####`font`
+Optional element. Defines the start of a font style block. See [[#font-parameters]].
+
+Enables labels.
+
+####`sprite`
+Optional _string_, one of any named `sprites` in a `texture` element.
+
+Sets the sprite to be used when drawing a `sprites` style.
+
+```yaml
+layers:
+    pois:
+        culture:
+            filter: { kind: [museum, library] }
+            style:
+                name: icons
+                size: 32px
+                sprite: museum
+```
+
+####`size`
+Optional _number_, in `px`. Sets the size of any `sprite` elements.
+
+```yaml
+layers:
+    pois:
+        culture:
+            filter: { kind: [museum, library] }
+            style:
+                name: icons
+                size: 32px
+                sprite: museum
+```
+
 
 ## outline parameters
 
@@ -162,5 +198,63 @@ layers:
         style:
             outline:
                 join: round
+                ...
+```
+
+## font parameters
+
+####`size`
+Required _number_, in `px`. No default.
+
+Sets the size of the label.
+
+```yaml
+layers:
+    roads:
+        style:
+            font:
+                size: 12px
+                ...
+```
+
+####`typeface`
+Required _string_, naming a typeface. No default.
+
+Sets the typeface of the label.
+
+```yaml
+layers:
+    roads:
+        style:
+            font:
+                typeface: Ariel
+                ...
+```
+
+####`fill`
+Optional _color_. Follows the spacs of [[#color]]. Default is `[0, 0, 0]`.
+
+Sets the fill color of the label.
+
+```yaml
+layers:
+    roads:
+        style:
+            font:
+                fill: black
+                ...
+```
+
+####`stroke`
+Optional _color_. Follows the spacs of [[#color]]. Default is `[1.0, 1.0, 1.0]`.
+
+Sets the stroke color of the label.
+
+```yaml
+layers:
+    roads:
+        style:
+            font:
+                fill: black
                 ...
 ```
