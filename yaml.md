@@ -2,7 +2,7 @@ YAML is an object-based data format with a flexible structure. Its specification
 
 Here are the most important YAML features to know about when writing Tangram scene files.
 
-# data types
+# object types
 
 YAML's structure is made up of _mappings_, known elsewhere as _key/value pairs_ – we usually call these "parameters".
 
@@ -32,7 +32,7 @@ parameter: value
     subparameter: value
 ```
 
-In this documentation, we generally describe multi-level elements as "objects". In other words, top-level objects are made up of elements, but both can have parameters.
+In this documentation, we refer to both kinds of elements as "objects".
 
 # object syntax
 
@@ -40,9 +40,7 @@ YAML supports two kinds of syntax when writing nested objects: _whitespace synta
 
 ####whitespace syntax
 
-_Whitespace syntax_ requires that each level of an object be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it typically takes up more space.
-
-Note that an element can't be both a key and an object 
+_Whitespace syntax_ requires that each level of an object be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it typically takes up more space. 
 
 ```yaml
 object:
