@@ -2,6 +2,31 @@ YAML is an object-based data format with a flexible structure. Its specification
 
 Here are the most important YAML features to know about when writing Tangram scene files.
 
+# data types
+
+YAML's structure is made up of _mappings_, known elsewhere as _key/value pairs_.
+
+```yaml
+# mapping:
+key: value
+```
+
+When nested, YAML calls this a _collection_:
+```yaml
+key:
+    subkey1: value
+    subkey2: value
+```
+
+At a given level, key names must be unique. Note also that a key can't be a _collection_ and a simple _mapping_ simultaneously:
+```yaml
+# THIS WON'T WORK
+key: value
+    subkey: value
+```
+
+In this documentation, we generally describe keys as "parameters", single-level _collections_ as "elements", and multi-level _collections_ as "objects". In other words, top-level objects are made up of elements, and both can have parameters.
+
 # object syntax
 
 YAML supports two kinds of syntax when writing nested objects: _whitespace syntax_ and _bracket syntax_.
@@ -9,6 +34,8 @@ YAML supports two kinds of syntax when writing nested objects: _whitespace synta
 ####whitespace syntax
 
 _Whitespace syntax_ requires that each level of an object be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it typically takes up more space.
+
+Note that an element can't be both a key and an object 
 
 ```yaml
 object:
