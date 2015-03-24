@@ -3,7 +3,7 @@
 ####Contents:  
 [cameras](#cameras): [camera names](#camera-names)  
 [common camera parameters](#common-camera-parameters): [type](#name), [position](#position), [zoom](#zoom), [active](#active)  
-[perspective camera parameters](#perspective-camera-parameters): [focal_length](#focal-length), [vanishing point](#vanishing-point), [fov](#fov)  
+[perspective camera parameters](#perspective-camera-parameters): [focal_length](#focal_length), [vanishing_point](#vanishing_point), [fov](#fov)  
 [isometric camera parameters](#isometric-camera-parameters): [axis](#axis)  
 [flat camera parameters](#flat-camera-parameters)
 
