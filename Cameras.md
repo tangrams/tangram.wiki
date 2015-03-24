@@ -73,7 +73,7 @@ Optional _number_ or _[[stops]]_. Defaults to `1`. Unitless.
 Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Higher values = more exaggeration.
 
 ####`vanishing point`
-Optional _[number, number]_. Defaults to `[0, 0]`. Optional units: `px` or `m`. Defaults to `px`.
+Optional _[number, number]_, in `px`. Defaults to `[0px, 0px]`. Units default to `px`.
 
 Sets the apparent perspective origin, in pixels from the center of the screen.
 
