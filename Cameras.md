@@ -13,7 +13,7 @@ cameras:
         type: isometric
 ```
 
-### Camera names
+#### camera names
 Required _string_. Can be anything except the [[reserved keywords]]. No default.
 
 ```yaml
