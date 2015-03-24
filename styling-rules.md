@@ -188,7 +188,7 @@ layers:
 ```
 
 ####`join`
-Optional _string_, one of `butt`, `round`, or `mitre`. Default is `butt`.
+Optional _string_, one of `butt`, `angle`, `round`, or `mitre`. Default is `butt`.
 
 Sets the shape of joints in multi-segment lines drawn with the line polygon style. 
 
