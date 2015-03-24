@@ -2,7 +2,7 @@
 
 Here are the most important YAML features to know about when writing Tangram scene files.
 
-# object types
+## object types
 
 YAML's structure is made up of _mappings_, known elsewhere as _key/value pairs_ – we usually call these "parameters".
 
@@ -34,7 +34,7 @@ parameter: value
 
 In this documentation, we refer to both parameters and elements as "objects".
 
-# object syntax
+## object syntax
 
 YAML supports two kinds of syntax when writing nested objects: _whitespace syntax_ and _bracket syntax_.
 
@@ -68,7 +68,7 @@ roads:
 #### Syntax examples
 For further examples, check out our many fine [demos](https://github.com/tangrams?query=demo)!
 
-# lists
+## lists
 
 Lists are written differently in each of the above syntax styles.
 
@@ -85,7 +85,7 @@ object:
 ```yaml
 object: { attribute: [ item1, item2, item3 ] }
 ```
-# syntax mixing
+## syntax mixing
 
 _Whitespace syntax_ can enclose _bracket syntax_, but not the other way around – once you start an object in _bracket syntax_, you have to finish it before you can move back into _whitespace syntax_.
 
@@ -106,7 +106,7 @@ object: { attribute:
     - item3
 ```
 
-# duck typing
+## duck typing
 
 You don't have to specify data types, YAML calls 'em like it sees 'em, and passes those typed values along to wherever they're going:
 
@@ -127,7 +127,7 @@ style:
     width: function () { return 2.5 * Math.log(zoom); }
 ```
 
-# multiline strings
+## multiline strings
 
 One of the reasons we chose YAML is its ability to handle multi-line strings with a minimum of fuss. In _whitespace syntax_ only, start an attribute's value with a "pipe" character (`|`) followed by a newline, and everything that isn't indented _less_ after that will be treated as a single string value, newlines included:
 
@@ -158,7 +158,7 @@ style:
           return 2.5 * Math.log(zoom);
         }
 
-# GLSL Example:
+## GLSL Example:
 elevator:
     extends: polygons
     animated: true
@@ -170,7 +170,7 @@ elevator:
                     position.z *= (sin(position.z + u_time) + 1.0);
                 }
 ```
-# Comments
+## Comments
 
 ```yaml
 # This is a YAML comment.
@@ -185,6 +185,6 @@ elevator:
 
 Bear in mind that in multi-line strings, pound signs lose their ability to comment code! You'll have to use the comment convention in whatever language you're writing. (This can be a pain when using auto-commenting in text editors.)
 
-# JSON compatibility
+## JSON compatibility
 
 YAML's capabilities are officially a superset of JSON, which makes conversion between the two formats a cinch.
