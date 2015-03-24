@@ -32,7 +32,7 @@ parameter: value
     subparameter: value
 ```
 
-In this documentation, we refer to both kinds of elements as "objects".
+In this documentation, we refer to both parameters and elements as "objects".
 
 # object syntax
 
