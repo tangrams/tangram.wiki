@@ -1,6 +1,6 @@
 *This is the technical documentation for Tangram's cameras. For a conceptual overview of the camera system, see [[Overview: Cameras]].*
 
-####`Cameras`
+####`cameras`
 
 The `cameras` element is a required top-level element in the [[scene file]]. Individual cameras are defined by a *camera name* under this element.
 ```yaml
