@@ -232,7 +232,7 @@ layers:
 ```
 
 ####`fill`
-Optional _color_. Follows the spacs of [[#color]]. Default is `[0, 0, 0]`.
+Optional _color_. Follows the specs of [[#color]]. Default is `[0, 0, 0]`.
 
 Sets the fill color of the label.
 
@@ -246,7 +246,7 @@ layers:
 ```
 
 ####`stroke`
-Optional _color_. Follows the spacs of [[#color]]. Default is `[1.0, 1.0, 1.0]`.
+Optional _color_. Follows the specs of [[#color]]. Default is `[1.0, 1.0, 1.0]`.
 
 Sets the stroke color of the label.
 
