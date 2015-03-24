@@ -3,7 +3,7 @@
 ####Contents:  
 [cameras](#cameras): [camera names](#camera-names)  
 [common camera parameters](#common-camera-parameters): [type](#name), [position](#position), [zoom](#zoom), [active](#active)  
-[perspective camera parameters](#perspective-camera-parameters): [focal length](#focal-length), [vanishing point](#vanishing-point), [fov](#fov)  
+[perspective camera parameters](#perspective-camera-parameters): [focal_length](#focal-length), [vanishing point](#vanishing-point), [fov](#fov)  
 [isometric camera parameters](#isometric-camera-parameters): [axis](#axis)  
 [flat camera parameters](#flat-camera-parameters)
 
@@ -67,12 +67,12 @@ Sets the camera which provides the active view in the map. If multiple cameras a
 
 ##perspective camera parameters
 
-####`focal length`
-Optional _number_ or _[[stops]]_. Defaults to `1`. Unitless.
+####`focal_length`
+Optional _number_ or _[[stops]]_. Unitless. Defaults to `[[16, 2], [17, 2.5], [18, 3], [19, 4], [20, 6]]`.
 
-Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Higher values = more exaggeration.
+Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Lower values = more exaggeration.
 
-####`vanishing point`
+####`vanishing_point`
 Optional _[number, number]_, in `px`. Defaults to `[0px, 0px]`. Units default to `px`.
 
 Sets the apparent perspective origin, in pixels from the center of the screen.
