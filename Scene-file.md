@@ -1,4 +1,40 @@
-The scene file is a [YAML](http://en.wikipedia.org/wiki/YAML) document which organizes all of the elements that make up your map. YAML is a data format similar in many ways to JSON, but it has a few unique features which we thought made it friendly and easy to use for our purposes.
+The scene file is a [YAML](http://en.wikipedia.org/wiki/YAML) document which organizes all of the elements Tangram uses to draw a map. YAML is a data format similar in many ways to JSON, but it has some unique features which we thought made it more friendly and easy to use for our purposes. (See [[YAML]] for more about those features.)
+
+## Top-level Elements
+
+There are five top-level elements allowed in a scene. Each defines the beginning of a _block_ named for the parameter.
+
+####`sources`
+Required parameter. The `sources` block identifies datasources.
+
+See [[Overview: Datasources]].
+
+####`styles`
+Optional parameter. The `styles` block defines styles, which are composed of [[materials]] and [[shaders]].
+
+See [[Overview: Styles]] and [[styles]].
+
+####`layers`
+Required parameter. The `layers` block divides the data into layers and assigns styling parameters.
+
+See [[Overview: Styles]], [[layers]], and [[styling rules]].
+
+####`cameras`
+Optional parameter. The `cameras` block allows modifications to the view of the map.
+
+See [[Overview: Cameras]] and [[cameras]].
+
+####`lights`
+Optional parameter. The `lights` block allows control of the lighting of the map.
+
+See [[Overview: Lights]] and [[lights]].
+
+## The basics
+To create a map, the scene file requires only:
+
+- a data source
+- data interpretation rules (filters)
+- styling rules
 
 Here's a very simple scene file:
 
@@ -17,12 +53,9 @@ layers:
         style: { order: 1, color: blue }
 ```
 
-To create a map, the scene file requires:
+In this example, all three elements are included – this will produce a (very simple) map!
 
-- a data source
-- data interpretation rules (filters)
-- styling rules
+## Examples
+For more examples of scene files, check out our [demos](https://github.com/tangrams?query=demo) – ours are usually named `styles.yaml`.
 
-In the example above, all three elements are included – this will produce a (very simple) map!
-
-
+For even more amazing examples, check out Patricio Gonzalez Vivo's [Tangram Sandbox](http://patriciogonzalezvivo.github.io/tangram-sandbox/)!
