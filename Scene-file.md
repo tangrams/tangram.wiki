@@ -2,7 +2,7 @@ The **scene file** is a [YAML](http://en.wikipedia.org/wiki/YAML) document which
 
 ## Top-level Elements
 
-There are five top-level elements allowed in a scene. Each defines the beginning of a _block_ named for the parameter.
+There are six top-level elements allowed in a scene. Each defines the beginning of a _block_ named for the parameter.
 
 ####`sources`
 Required parameter. The `sources` block identifies datasources.
@@ -30,7 +30,10 @@ Optional parameter. The `lights` block allows control of the lighting of the map
 See [[Overview: Lights]] and [[lights]].
 
 ####`textures`
-Optional parameter. The `textures` block allows for advanced configuration of textures.
+Optional parameter. The `textures` block allows for advanced configuration of textures within [[materials]].
+
+See [[Overview: Materials]] and [[textures]].
+
 
 ## The basics
 To create a map, the scene file requires only:
