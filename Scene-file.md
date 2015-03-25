@@ -10,7 +10,7 @@ Required parameter. The `sources` block identifies datasources.
 See [[Overview: Datasources]].
 
 ####`styles`
-Optional parameter. The `styles` block defines styles, which are composed of [[materials]] and [[shaders]].
+Optional parameter. The `styles` block defines rendering styles, which are composed of [[materials]] and [[shaders]].
 
 See [[Overview: Styles]] and [[styles]].
 
@@ -28,6 +28,9 @@ See [[Overview: Cameras]] and [[cameras]].
 Optional parameter. The `lights` block allows control of the lighting of the map.
 
 See [[Overview: Lights]] and [[lights]].
+
+####`textures`
+Optional parameter. The `textures` block allows for advanced configuration of textures.
 
 ## The basics
 To create a map, the scene file requires only:
