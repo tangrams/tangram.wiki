@@ -108,23 +108,47 @@ object: { attribute:
 
 ## duck typing
 
-You don't have to specify data types, YAML calls 'em like it sees 'em, and passes those typed values along to wherever they're going:
+YAML interprets data types automatically:
 
 ```yaml
-5 # that's an int.
-5.2 # that's a float.
+5 # that's an int
+5.2 # that's a float
 duck # obviously a string
 5.2 ducks # mixed-type => string
 [1.0, .5, .75] # array of floats (aka a parade)
 ```
 
-####Code? Code!
-We look for strings starting with `function` and pass those to the style builder as JavaScript.
+## stops
+
+Our "stops" data structure is a way to define a relationship between two ranges of values. It is defined as an array of two-item arrays, like so:
+
+`width: [[12, 3], [14, 6], [16, 9]]`
+
+These values are interpreted contextually. In a `width` block, the values in each item are interpreted as `[zoom, meters]`. So the above example defines a value of 3m at zoom 12, 6m at zoom 14, and 9m at zoom 16 – values between those zoom levels will be interpreted linearly.
+
+## reserved keywords
+
+Our YAML parser detects certain keywords contextually based on the element or parameter in which they are used.
+
+#### `$zoom`
+
+The `$zoom` keyword is available for use in [[filter]] properties. It is the only Tangram keyword with the `$` prefix.
+
+#### `function`
+
+Strings starting with `function` will be passed to the style builder as JavaScript in certain contexts: `color`, `width`, `order`, `interactive`, `visible`, `filter`, `size`, `fill`, and `stroke`.
+
 ```yaml
 # Single-line Javascript example:
-style:
-    color: [0.5, 0.5, 0.5]
-    width: function () { return 2.5 * Math.log(zoom); }
+width: function () { return 2.5 * Math.log(zoom); }
+```
+
+#### complete list
+
+Additionally, all of the named scene file elements are officially _reserved keywords_ and can't be used as element names.
+
+Here's a list of the reserved keywords:
+
 ```
 
 ## multiline strings
