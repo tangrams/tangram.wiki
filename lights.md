@@ -46,7 +46,6 @@ lights:
 Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Defaults to `0`.
 
 ```yaml
-lights:
     light1:
         type: point
         diffuse: white
@@ -58,10 +57,9 @@ lights:
 Optional parameter. _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `1`.
 
 ```yaml
-lights:
-    light1:
-        type: point
-        diffuse: white
+light1:
+    type: point
+    diffuse: white
 ```
 
 #### `specular`
@@ -69,12 +67,11 @@ lights:
 Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Default is `0`.
 
 ```yaml
-lights:
-    light1:
-        type: directional
-        direction: [0, 1, -.5]
-        diffuse: white
-        specular: ‘#FFFF99’
+light1:
+    type: directional
+    direction: [0, 1, -.5]
+    diffuse: white
+    specular: ‘#FFFF99’
 ```
 
 ## Directional light properties
@@ -84,10 +81,9 @@ lights:
 Required _vector_. `[x, y, z]`. Defaults to `[0.2, 0.7, -0.5]`
 
 ```yaml
-lights:
-    light1:
-        type: directional
-        direction: [0, 1, -.5]
+light1:
+    type: directional
+    direction: [0, 1, -.5]
 ```
 
 ## Point light properties
@@ -126,11 +122,10 @@ Sets the reference point for the `position` parameter:
 - `ground`: sets x and y in `px` from the camera center, and z in `m` from the ground
 
 ```yaml
-lights:
-    light1:
-        type: point
-        position: [0px, 0px, 300px]
-        origin: ground
+light1:
+    type: point
+    position: [0px, 0px, 300px]
+    origin: ground
 ```
 
 #### `radius`
@@ -140,11 +135,10 @@ Optional _number_ or `[inner_radius, outer_radius]`. Assumes units of meters `m`
 If only a single _number_ is set, it defines the outer radius, and the inner radius is set to `0`.
 
 ```yaml
-lights:
-    light1:
-        type: point
-        diffuse: white
-        radius: [300,700]
+light1:
+    type: point
+    diffuse: white
+    radius: [300,700]
 ```
 
 #### `attenuation`
@@ -154,11 +148,10 @@ Optional _number_. Defaults to `1`.
 Sets the exponent of the attenuation function, which is applied between the inner and outer `radius` values.
 
 ```yaml
-lights:
-    light1:
-        type: point
-        radius: [300,700]
-        attenuation: 0.2
+light1:
+    type: point
+    radius: [300,700]
+    attenuation: 0.2
 ```
 
 ## Spotlight properties
@@ -190,14 +183,13 @@ Optional _number_, in degrees. Defaults to `20`.
 Sets the width of the spotlight's beam.
 
 ```yaml
-lights:
-    light1:
-        type: spotlight
-        direction: [0, 1, -.5]
-        position: [0, 0, 300]
-        origin: ground
-        radius: 700
-        angle: 45
+light1:
+    type: spotlight
+    direction: [0, 1, -.5]
+    position: [0, 0, 300]
+    origin: ground
+    radius: 700
+    angle: 45
 ```
 
 ### `exponent`
@@ -207,16 +199,15 @@ Optional _number_. Defaults to `0.2`.
 This parameter sets the exponent of the spotlight's fallof, from the center of the beam to the edges. Higher values will give a sharper spotlight.
 
 ```yaml
-lights:
-    light1:
-        type: spotlight
-        direction: [0, 1, -.5]
-        position: [0, 0, 300]
-        origin: ground
-        diffuse: white
-        ambient: .3
-        radius: 700
-        attenuation: 0.2
-        angle: 45
-        exponent: 10.
+light1:
+    type: spotlight
+    direction: [0, 1, -.5]
+    position: [0, 0, 300]
+    origin: ground
+    diffuse: white
+    ambient: .3
+    radius: 700
+    attenuation: 0.2
+    angle: 45
+    exponent: 10.
 ```
