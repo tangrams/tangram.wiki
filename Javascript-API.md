@@ -36,3 +36,7 @@ Each object contains sub-objects which correlate to each element's subelements a
 #### `getActiveCamera()`
 
 #### `setActiveCamera()`
+
+#### `reload(scene_url)`
+
+#### `rebuild()`
