@@ -43,19 +43,19 @@ YAML supports two kinds of syntax when writing nested objects: _whitespace synta
 _Whitespace syntax_ require each level of an object to be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it leads to longer and less compact files.
 
 ```yaml
-object:
-    subobject:
-        attribute1: value1
-        attribute2: value2
-    subobject2:
-        attribute1: value1
-        attribute2: value2
+element:
+    subelement:
+        parameter1: value1
+        parameter2: value2
+    subelement2:
+        parameter1: value1
+        parameter2: value2
 ```
 
 #### bracket syntax
 Here is the same object as the first example above, written in the more compact _bracket syntax_:
 ```yaml
-object1: { subobject1: { attribute1: value1, attribute2: value2 }, subobject2: { attribute1: value1, attribute2: value2 } }
+element1: { subelement1: { parameter1: value1, parameter2: value2 }, subelement2: { parameter1: value1, parameter2: value2 } }
 ```
 
 In some cases, this syntax may be harder to read, but it's usually fine for shorter objects, or patterns which are repeated frequently:
@@ -74,8 +74,8 @@ Lists are written differently in each of the above syntax styles.
 
 #### whitespace lists
 ```yaml
-object:
-    attribute:
+element:
+    parameter:
         - item 1
         - item 2
         - item 3
@@ -83,24 +83,24 @@ object:
 
 ####bracket lists
 ```yaml
-object: { attribute: [ item1, item2, item3 ] }
+element: { parameter: [ item1, item2, item3 ] }
 ```
 ## syntax mixing
 
 _Whitespace syntax_ can enclose _bracket syntax_, but not the other way around – once you start an object in _bracket syntax_, you have to finish it before you can move back into _whitespace syntax_.
 
 ```yaml
-object:
-    attribute: { [ item1, item2, item3 ] }
+element:
+    parameter: { [ item1, item2, item3 ] }
 
-object:
-    attribute:
+element:
+    parameter:
         - item1
-        - item2: { subattribute1: value1, subattribute2: value2 }
+        - item2: { parameter1: value1, parameter2: value2 }
         - item3
 
 # THIS WILL NOT WORK
-object: { attribute:
+element: { parameter:
     - item1
     - item2
     - item3
@@ -156,11 +156,11 @@ Here's a list of the reserved keywords:
 
 ## multiline strings
 
-One of the reasons we chose YAML is its ability to handle multi-line strings with a minimum of fuss. In _whitespace syntax_ only, start an attribute's value with a "pipe" character (`|`) followed by a newline, and everything that isn't indented _less_ after that will be treated as a single string value, newlines included:
+One of the reasons we chose YAML is its ability to handle multi-line strings with a minimum of fuss. In _whitespace syntax_ only, start an parameter's value with a "pipe" character (`|`) followed by a newline, and everything that isn't indented _less_ after that will be treated as a single string value, newlines included:
 
 ```yaml
-object:
-    attribute: |
+element:
+    parameter: |
         This is my multi-line string.
         There are many like it,
         But this one is mine.
