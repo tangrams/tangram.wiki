@@ -212,6 +212,48 @@ elevator:
 
 Bear in mind that in multi-line strings, pound signs lose their ability to comment code! You'll have to use the comment convention in whatever language you're writing. (This can be a pain when using auto-commenting in text editors.)
 
+## `url`
+
+`url` attributes may be used to link to external YAML files in the `styles` element, as well as in the shader block elements `globals`, `color`, and `position`. This allows for more modular shader construction as well as easy sharing of styles.
+
+#### linked `styles`
+
+```yaml
+dots:
+    url: styles/dots.yaml
+```
+
+When the `url` parameter is used in the `styles` block, the linked `.yaml` file should include a replica of the entire style element as it would appear in the scene file, including the _style name_:
+
+```yaml
+# styles/dots.yaml
+dots:
+    extends: polygons
+    shaders:
+        uniforms:
+            ...
+```
+
+#### linked shader `blocks`
+
+```yaml
+shaders:
+    blocks:
+        globals:
+            url: functions/hsv2rgb.glsl
+```
+
+When the `url` attribute is used in place of any `blocks` parameters, the linked `.glsl` file should only include GLSL code, as it would appear in the parameter's value:
+
+```glsl
+// hsv2rgb.glsl
+vec3 hsv2rgb(vec3 c) {
+    vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
+    vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+    return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+```
+
 ## JSON compatibility
 
 YAML's capabilities are officially a superset of JSON, which makes conversion between the two formats a cinch.
