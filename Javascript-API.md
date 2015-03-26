@@ -6,19 +6,29 @@ In the process of constructing the web map, Tangram mirrors much of the structur
 This contains the JavaScript version of the [[scene file]]:
 ```javascript
 > scene.config
-<- Object {cameras: Object, lights: Object, background: Object, styles: Object, sources: Object…}
+<- Object {cameras: Object,
+           lights: Object,
+           background: Object,
+           styles: Object,
+           sources: Object…}
 ```
 
 Each object contains sub-objects which correlate to each element's subelements and attributes, including any assigned default values for properties which weren't specified in the scene file.
 
 ```javascript
 > scene.config.cameras
-<- Object {perspective: Object, isometric: Object, flat: Object, central_park: Object}
+<- Object {perspective: Object,
+           isometric: Object,
+           flat: Object,
+           central_park: Object}
 ```
 
 ```javascript
 > scene.config.cameras.perspective
-<- Object {type: "perspective", focal_length: Array[5], vanishing_point: Array[2], active: true}
+<- Object {type: "perspective",
+           focal_length: Array[5],
+           vanishing_point: Array[2],
+           active: true}
 ```
 
 #### `requestRedraw()`
