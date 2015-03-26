@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram's shader block. For a conceptual overview of the shaders system, see [[Overview: Shaders]].*
+*This is the technical documentation for Tangram's shader block. For a more in-depth introduction to the world of GLSL shaders, we recommend our own Patricio Gonzalez Vivo's [The Book of Shaders](http://patriciogonzalezvivo.com/2015/thebookofshaders/). For a full technical reference, see the [OpenGL shader technical reference](https://www.opengl.org/sdk/docs/man/).*
 
 ####`shaders`
 
@@ -15,7 +15,7 @@ The `shaders` block allows four elements to be defined:
 styles:
     water:
         defines:
-            EFFECT_NOISE_ANIMATED: true
+            EFFECT_GRAY: true
         globals:
             float getGrayscale(vec3 p) { return (p[0] + p[1] + p[2]) / 3.0; }
         uniforms:
@@ -24,10 +24,10 @@ styles:
         shaders:
             blocks:
                 color: |
-                    #if EFFECT_NOISE_ANIMATED:
-                        color.rgb = vec3(1.0, .5, .5);
+                    #if EFFECT_GRAY:
+                        color.rgb = getGrayscale(u_color);
                     #endif
-                position: position.z *= (sin(position.z + u_time) + 1.0);
+                position: position.z *= (sin(position.z + u_time * u_speed) + 1.0);
 ```
 
 ## shaders elements
