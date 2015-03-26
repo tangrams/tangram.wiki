@@ -66,20 +66,16 @@ layers:
 Required _string_, naming one of the sources defined in the `sources` block.
 
 ```yaml
-layers:
-    earth:
-        data:
-            source: osm
+data:
+    source: osm
 ```
 
 ####`layer`
 Optional _string_, naming a top-level named object in the source datalayer. In Mapzen's Vector Tile Service, this is a _FeatureCollection_. If a `layer` is not specified, the _layer name_ will be used.
 ```yaml
-layers:
-    buildings:
-        data:
-            source: osm
-            layer: buildings
+data:
+    source: osm
+    layer: buildings
 ```
 The above `layer` refers to the below object:
 ```json
