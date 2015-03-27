@@ -40,12 +40,12 @@ cameras:
 ```
 
 ####`position`
-Optional parameter. `Obj` or `[number, number]`. Defaults to `[-74.00976419448854,40.70532700869127]`, the southern tip of Manhattan.
+Optional _[lat, lng]_ or _[lat, lng, zoom]_. Defaults to `[-74.00976419448854, 40.70532700869127, 16]`, the southern tip of Manhattan.
 
 Sets the longitude and latitude of the camera, in degrees.
 ```yaml
-position: { lng: -73.97297501564027, lat: 40.76434821445407 }
-position: [-73.97297501564027, 40.76434821445407]
+camera1:
+    position: [-73.97297501564027, 40.76434821445407]
 ```
 
 ####`zoom`
@@ -53,10 +53,20 @@ Optional _int_. Default: `15`
 
 Sets the zoom level of the view, in standard Web Mercator zoom levels.
 
+```yaml
+camera1:
+    zoom: 14
+```
+
 ####`active`
 Optional _boolean_. `true` or `false`. Default: `true`.
 
 Sets the camera which provides the active view in the map. If multiple cameras are active, the camera defined first in the scene file will take precedence.
+
+```yaml
+camera1:
+    active: false
+```
 
 ##perspective camera parameters
 
@@ -65,15 +75,30 @@ Optional _number_ or _[[stops]]_. Unitless. Defaults to `[[16, 2], [17, 2.5], [1
 
 Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Lower values = more exaggeration.
 
+```yaml
+camera1:
+    focal_length: [[16, 2], [17, 2.5], [18, 3], [19, 4], [20, 6]]
+```
 ####`vanishing_point`
 Optional _[number, number]_, in `px`. Defaults to `[0px, 0px]`. Units default to `px`.
 
 Sets the apparent perspective origin, in pixels from the center of the screen.
 
+```yaml
+camera1:
+    type: perspective
+    vanishing_point: [-250, -250]
+```
+
 ####`fov`
 Optional _number_. Defaults to `90`
 
 Sets the "field of view" of the camera, in degrees.
+
+```yaml
+camera1:
+    fov: 80
+```
 
 ##isometric camera parameters
 
