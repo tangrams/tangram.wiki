@@ -49,9 +49,9 @@ camera1:
 ```
 
 ####`zoom`
-Optional _int_. Default: `15`
+Optional _number_. Default: `15`
 
-Sets the zoom level of the view, in standard Web Mercator zoom levels.
+Sets the zoom level of the view, in standard [Web Mercator](http://en.wikipedia.org/wiki/Web_Mercator) zoom levels.
 
 ```yaml
 camera1:
@@ -59,9 +59,9 @@ camera1:
 ```
 
 ####`active`
-Optional _boolean_. `true` or `false`. Default: `true`.
+Optional _boolean_. `true` or `false`. No default.
 
-Sets the camera which provides the active view in the map. If multiple cameras are active, the camera defined first in the scene file will take precedence.
+Sets the camera which provides the active view of the map when it is first loaded. If multiple cameras are active, the camera defined first in the scene file will take precedence. The [[Javascript API]] can be used to [[get|Javascript API#getactivecamera]] or [[set|Javascript API#setactivecamera]] the active camera.
 
 ```yaml
 camera1:
@@ -73,7 +73,7 @@ camera1:
 ####`focal_length`
 Optional _number_ or _[[stops]]_. Unitless. Defaults to `[[16, 2], [17, 2.5], [18, 3], [19, 4], [20, 6]]`.
 
-Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Lower values = more exaggeration.
+Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Lower values = more exaggeration. Also see `fov`.
 
 ```yaml
 camera1:
@@ -91,9 +91,9 @@ camera1:
 ```
 
 ####`fov`
-Optional _number_. Defaults to `90`
+Optional _number_.
 
-Sets the "field of view" of the camera, in degrees.
+Sets the "field of view" of the camera, in degrees. Field of view has an inverse relationship with `focal_length`: higher values cause more exaggeration. If both are set, `focal_length` will take precedence over `fov`.
 
 ```yaml
 camera1:
@@ -103,16 +103,16 @@ camera1:
 ##isometric camera parameters
 
 ####`axis`
-Optional _[number, number]_. Default: `[0,1]`
+Optional _[number, number]_. Default: `[0, 1]`
 
-Sets the axis and amount of the isometric camera's perspective, which controls which direction and scale of extruded objects' apparent height. In [x, y]. A value of `1` roughly equals a scale of 100%. Larger values produce more scaling.
+Sets the `[x, y]` direction and amount of the isometric camera's vertical axis, which controls controls how extruded objects' height is displayed. A value of `1` equals a scale of 100%. Larger values produce more scaling.
 
 ```yaml
 isometric-cam:
-        type: isometric
-        axis: [1, .5]
+    type: isometric
+    axis: [1, .5]
 ```
 
 ##flat camera parameters
 
-The `flat` camera has no unique parameters.
+The `flat` camera presents a top-down 2D map view (extrusion is not visible), and has no unique parameters.
