@@ -70,7 +70,9 @@ layers:
 
 Here, a sublayer named `highway` is declared, with its own `filter` and `style`. With this setup, the first `style` block will apply to all roads, and the second `style` block will apply only to roads which match `kind: highway`.
 
-Note that the higher-level styles will inherit down to the lower-level styles, unless the lower level explicitly overrides it.
+#### Inheritance
+
+Because higher-level filters continue to apply at lower levels, higher-level styles will be inherited by lower levels, unless the lower level explicitly overrides it.
 
 #### Matching collisions
 
