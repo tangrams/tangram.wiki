@@ -25,8 +25,8 @@ styles:
             u_speed: 2.5
         shaders:
             blocks:
-								globals:|
-            					float getGrayscale(vec3 p) { return (p[0] + p[1] + p[2]) / 3.0; }
+		globals:|
+            	    float getGrayscale(vec3 p) { return (p[0] + p[1] + p[2]) / 3.0; }
                 color: |
                     #if EFFECT_GRAY:
                         color.rgb = getGrayscale(u_color);
