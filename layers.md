@@ -1,4 +1,4 @@
-*This is the technical documentation for the "layers" block in Tangram's scene file. For a conceptual overview of the data and styles systems, see [[Overview: Datasources]] and [[Overview: Styles]].*
+*This is the technical documentation for the "layers" block in Tangram's scene file. For a conceptual overview of the data and styles systems, see [[Overview: Datasources]], [[Overview: Filters]], and [[Overview: Styles]].*
 
 ####`layers`
 The `layers` element is a required top-level element in the [[scene file]]. Individual layers are defined by a *layer name* under this element.
