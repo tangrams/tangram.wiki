@@ -24,7 +24,7 @@ Specifying `layer: roads` in the `data` block matches this GeoJSON object:
     ]}
 }
 ```
-Because the _layer name_ is the same as the name of the GeoJSON object, the `data` block's `layer` parameter can be omitted:
+If a `layer` filter is not specified, Tangram will attempt to use the _layer name_ as the filter. In this case, the layer name "roads" will match, so the `filter` line can be omitted:
 
 ```yaml
 layers:
