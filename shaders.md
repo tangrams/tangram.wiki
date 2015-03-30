@@ -209,7 +209,7 @@ blocks:
 
 ## Materials specs in style shaders
 
-According to the [[material]] properties the following `uniform` and global variables are define:
+According to the defined [[materials]] properties the following `uniform` and global variables are set:
 
 ```glsl
 struct Material {
