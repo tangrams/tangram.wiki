@@ -50,7 +50,7 @@ styles:
 ####`texcoords`
 Optional _boolean_, `true` or `false`. When `true`, the geometry will be assigned texture coordinates, for use with `material`s which use `texture`s.
 
-Note that `texture` objects must be accompanied by a `mapping` parameter – for more, see the [[texture]] entry.
+Note that `texture` objects must be accompanied by a `mapping` parameter – for more, see [[textures]].
 ```yaml
 styles:
     monsters:
