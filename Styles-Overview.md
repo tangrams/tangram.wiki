@@ -3,7 +3,7 @@ Tangram currently has four built-in _rendering styles_, which are methods of con
 - polygons: tessellate and extrude vector shapes into 3D geometries 
 - sprites: construct a box at a point location
 - text: construct billboards and textures to display text on a map
-- points: render point clouds on a map
+- points: 
 
 These _styles_ are used as the foundation for all custom styling in Tangram, and are explicitly named in the scene file under the `styles` object, with the `extends` parameter:
 
