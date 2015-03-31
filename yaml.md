@@ -4,13 +4,13 @@ Here are the most important YAML features to know about when writing Tangram sce
 
 ## object types
 
-YAML's structure is made up of _mappings_, known elsewhere as _key/value pairs_ – we usually call these "parameters".
+YAML's structure is made up of "mappings," known elsewhere as "key/value pairs" – we usually call these _parameters_.
 
 ```yaml
 parameter: value
 ```
 
-When nested, YAML calls this a _collection_ – we usually call it an "element":
+When nested, YAML calls this a "collection" – we usually call it an _element_:
 ```yaml
 element:
     parameter1: value
