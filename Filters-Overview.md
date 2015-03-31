@@ -90,4 +90,4 @@ layers:
             style: { color: blue }
 ```
 
-With this style, if any section of road is both a "highway" and a "bridge", it will match twice – in this case, the style specified last will be shown.
+With this style, if any section of road is both a "highway" and a "bridge", it will match twice. Because YAML technically has an "orderless" structure, in the case of collisions there's no guarantee that one style will consistently be shown over another.
