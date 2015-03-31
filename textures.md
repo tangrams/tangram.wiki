@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram's `textures` block. For a conceptual overview of the texturing system, see [[Overview: Materials]].*
+*This is the technical documentation for Tangram's `textures` block. For a conceptual overview of the texturing system, see the [[Materials Overview]].*
 
 ##`textures`
 
@@ -17,7 +17,7 @@ textures:
 ```
 
 #### texture names
-Required _string_. Can be anything except the [[reserved keywords]]. No default.
+Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
 
 ### texture parameters
 
