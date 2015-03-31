@@ -89,7 +89,7 @@ material:
 
 #### `texture`
 
-Optional _string_, defining a _path_ `"complete/texture/url.png"` or _named [[texture]]_. No default.
+Optional _string_, defining a _path_ `"complete/texture/url.png"` or _named [[texture|textures]]_. No default.
 
 If a texture is identified by _path_, a `mapping` mode must be specified.
 
