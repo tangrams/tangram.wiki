@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram's cameras. For a conceptual overview of the camera system, see [[Overview: Cameras]].*
+*This is the technical documentation for Tangram's cameras. For a conceptual overview of the camera system, see the [[Cameras Overview]].*
 
 ####`cameras`
 
@@ -14,7 +14,7 @@ cameras:
 ```
 
 #### camera names
-Required _string_. Can be anything except the [[reserved keywords]]. No default.
+Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
 
 ```yaml
 cameras:
