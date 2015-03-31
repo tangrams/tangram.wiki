@@ -3,12 +3,12 @@
 **Overviews**
 
 [[Scene File]]  
-[[Filters|Overview: Filters]]  
-[[Lights|Overview: Lights]]  
-[[Cameras|Overview: Cameras]]  
-[[Materials|Overview: Materials]]  
-[[Shaders|Overview: Shaders]]  
-[[Styles|Overview: Styles]]  
+[[Filters|Filters Overview]]  
+[[Lights|Lights Overview]]  
+[[Cameras|Cameras Overview]]  
+[[Materials|Materials Overview]]  
+[[Shaders|Shaders Overview]]  
+[[Styles|Styles Overview]]  
 
 **Reference**
 
