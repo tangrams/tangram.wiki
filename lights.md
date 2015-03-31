@@ -168,15 +168,15 @@ This is the same as the _[point light](#point-light-properties)_'s `position` pr
 
 This is the same as the _[point light](#point-light-properties)_'s `origin` property.
 
-### `radius`
+#### `radius`
 
 This is the same as the _[point light](#point-light-properties)_'s `radius` property.
 
-### `attenuation`
+#### `attenuation`
 
 This is the same as the _[point light](#point-light-properties)_'s `attenuation` property.
 
-### `angle`
+#### `angle`
 
 Optional _number_, in degrees. Defaults to `20`.
 
@@ -192,7 +192,7 @@ light1:
     angle: 45
 ```
 
-### `exponent`
+#### `exponent`
 
 Optional _number_. Defaults to `0.2`.
 
