@@ -3,7 +3,6 @@
 **Overviews**
 
 [[Scene File]]  
-[[Datasources]]  
 [[Filters|Overview: Filters]]  
 [[Lights|Overview: Lights]]  
 [[Cameras|Overview: Cameras]]  
@@ -14,6 +13,7 @@
 **Reference**
 
 [[yaml]]  
+[[sources]]  
 [[cameras]]  
 [[lights]]   
 [[materials]]  
