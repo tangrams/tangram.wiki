@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram’s materials. For a conceptual overview of the material system, see [[Overview: Materials]].*
+*This is the technical documentation for Tangram’s materials. For a conceptual overview of the material system, see [[Materials Overview]].*
 
 #### `material`
 
@@ -83,60 +83,31 @@ material:
         mapping: uv
 ```
 
-### Texture parameters
+### Textures
 
-`ambient`, `diffuse` and `specular` properties can be defined with a texture map instead of a color. For that you need to set the `texture` url path and a `mapping` mode.
+`ambient`, `diffuse` and `specular` properties can be defined with a texture map instead of a color. A `texture` requires, at the minimum, a url path and a `mapping` mode.
 
 #### `texture`
 
-Optional _string_, defining a _path_ `"complete/texture/url.png"`. No default.
+Optional _string_, defining a _path_ `"complete/texture/url.png"` or _named [[texture]]_. No default.
+
+If a texture is identified by _path_, a `mapping` mode must be specified.
 
 ```yaml
-material:
-    ambient: .7
-    diffuse:
+diffuse:
+    texture: ./material/sky.jpg
+    mapping: spheremap
+```
+
+If a texture is referenced by _name_, the `mapping` parameter must be defined in the _named [[texture]]_ block.
+```yaml
+textures:
+    sky:
         texture: ./material/sky.jpg
         mapping: spheremap
+
+diffuse:
+    texture: sky
 ```
 
-#### `mapping`
-Optional _string_. `uv`, `planar`, `triplanar`, `spheremap`. Defaults to `spheremap`.
-
-`spheremap` does not work with `normal` maps.
-
-```yaml
-material:
-    diffuse:
-        texture: ./material/rock.jpg
-        mapping: uv
-```
-
-#### `scale`
-
-Optional _number_ or _2D vector_. `number` or `[x,y]`. Defaults to `[1,1]`.
-
-Sets a scaling value for the texture.
-
-```yaml
-material:
-    diffuse:
-        texture: ./material/rock.jpg
-        mapping: uv
-        scale: 2.0
-```
-
-#### `amount`
-
-Optional _number_ or _3D vector_. `number` or `[r,g,b]`. Defaults to `1`.
-
-This value is a multiplier on the effect of the texture – it can be thought of as the texture's opacity.
-
-```yaml
-material:
-    ambient: .5
-    diffuse:
-        texture: ./material/rock.jpg
-        mapping: uv
-        scale: 2.0
-        amount: 0.5
-``` 
+See also: [[texture parameters|textures#texture-parameters]].
