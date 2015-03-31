@@ -109,12 +109,12 @@ style:
 ```
 
 ####`outline`
-Optional element. Defines the start of an outline style block. See [[#outline-parameters]].
+Optional element. Defines the start of an outline style block. See [[styling-rules#outline-parameters]].
 
 Can take the `style` parameters `color` and `width`, as defined above.
 
 ####`font`
-Optional element. Defines the start of a font style block. See [[#font-parameters]].
+Optional element. Defines the start of a font style block. See [[styling-rules#font-parameters]].
 
 Enables labels.
 
