@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram’s lights. For a conceptual overview of the lighting system, see [[Overview: Lights]].*
+*This is the technical documentation for Tangram’s lights. For a conceptual overview of the lighting system, see the [[Lights Overview]].*
 
 #### `Lights`
 
@@ -11,7 +11,7 @@ lights:
 ```
 
 #### Light names
-Required _string_. Can be anything except the [[reserved keywords]]. No default.
+Required _string_. Can be anything except the [[reserved keywords|yaml#reserved-keywords]]. No default.
 
 ```yaml
 lights:
