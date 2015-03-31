@@ -10,7 +10,7 @@ styles:
 ```
 
 ### style name
-Required _string_. Can be anything except the [[reserved keywords]]. No default.
+Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
 
 ```yaml
 styles:
