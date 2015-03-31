@@ -189,7 +189,7 @@ style:
           return 2.5 * Math.log(zoom);
         }
 
-## GLSL Example:
+# GLSL Example:
 elevator:
     extends: polygons
     animated: true
