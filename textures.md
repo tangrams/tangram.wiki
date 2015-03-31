@@ -2,7 +2,7 @@
 
 ##`textures`
 
-The `textures` element is an optional top-level element in the [[scene file]]. Textures allow image files to be used in the `ambient`, `diffuse`, `specular`, and `normal` parameters of a [[material]]. A texture requires, at the minimum, a `url` path and a `mapping` mode.
+The `textures` element is an optional top-level element in the [[scene file]]. Textures allow image files to be used in the `ambient`, `diffuse`, `specular`, and `normal` parameters of a [[material|materials]]. A texture requires, at the minimum, a `url` path and a `mapping` mode.
 
 The `texture` element has only one kind of sub-element: the *texture name*.
 
