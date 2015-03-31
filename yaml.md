@@ -132,8 +132,12 @@ These values are interpreted contextually. In a `width` block, the values in eac
 
 #### `$zoom`
 
-The `$zoom` keyword is available for use in [[filter]] properties. It is the only Tangram keyword with the `$` prefix.
+The `$zoom` keyword is available for use in [[filters]]. It is the only Tangram keyword with the `$` prefix.
 
+```yaml
+outline:
+   filter: { $zoom: { min: 15 } }
+```
 #### `function`
 
 Strings starting with `function` will be passed to the style builder as JavaScript in certain contexts: `color`, `width`, `order`, `interactive`, `visible`, `filter`, `size`, `fill`, and `stroke`.
