@@ -71,7 +71,7 @@ camera1:
 ##perspective camera parameters
 
 ####`focal_length`
-Optional _number_ or _[[stops]]_. Unitless. Defaults to `[[16, 2], [17, 2.5], [18, 3], [19, 4], [20, 6]]`.
+Optional _number_ or _[[stops|yaml#stops]]_. Unitless. Defaults to `[[16, 2], [17, 2.5], [18, 3], [19, 4], [20, 6]]`.
 
 Sets the amount of vertical exaggeration in the z-plane. Changes the apparent height of extruded elements. Lower values = more exaggeration. Also see `fov`.
 
