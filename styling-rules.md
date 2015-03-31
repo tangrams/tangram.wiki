@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see [[Overview: Styles]].*
+*This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see [[Styles Overview]].*
 
 ####`style`
 The `style` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a style block. There can be only one `style` per `layer` or sublayer.
@@ -18,7 +18,7 @@ layers:
 ## style parameters
 
 ####`name`
-Optional _string_, naming a style defined in the [[styles]] block. Any style named here will be applied after and using the parameters defined in the `style` block. For more on this interaction, see [[Overview: Materials]] and [[Overview: Shaders]].
+Optional _string_, naming a style defined in the [[styles]] block. Any style named here will be applied after and using the parameters defined in the `style` block. For more on this interaction, see [[Materials Overview]] and [[Shaders Overview]].
 ```yaml
 style:
     name: normalripples
@@ -63,7 +63,7 @@ style:
 ####`filter`
 Optional _object_ or _function_. Only features matching the filter will be passed to the `style` rules. No default.
 
-For more on the filtering system, see [[Overview: Filtering]].
+For more on the filtering system, see [[Filters Overview]].
 
 ```yaml
 style:
@@ -191,7 +191,7 @@ style:
 ```
 
 ####`fill`
-Optional _color_. Follows the specs of [[#color]]. Default is `[0, 0, 0]`.
+Optional _color_. Follows the specs of [[color|styling-rules#color]]. Default is `[0, 0, 0]`.
 
 Sets the fill color of the label.
 
@@ -202,7 +202,7 @@ style:
 ```
 
 ####`stroke`
-Optional _color_. Follows the specs of [[#color]]. Default is `[1.0, 1.0, 1.0]`.
+Optional _color_. Follows the specs of [[color|styling-rules#color]]. Default is `[1.0, 1.0, 1.0]`.
 
 Sets the stroke color of the label.
 
