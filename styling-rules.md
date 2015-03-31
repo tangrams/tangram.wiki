@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see [[Styles Overview]].*
+*This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see the [[Styles Overview]].*
 
 ####`style`
 The `style` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a style block. There can be only one `style` per `layer` or sublayer.
