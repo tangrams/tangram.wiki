@@ -40,7 +40,7 @@ YAML supports two kinds of syntax when writing nested objects: _whitespace synta
 
 ####whitespace syntax
 
-_Whitespace syntax_ require each level of an object to be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it leads to longer and less compact files.
+_Whitespace syntax_ requires each level of an object to be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it tends to result in longer files.
 
 ```yaml
 element:
