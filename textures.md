@@ -69,12 +69,14 @@ Optional _string_, one of `mipmap`, or `nearest`.
 Sets the filtering mode for sprites, which determines quality at various zoom levels.
 
 #### `sprites`
-Optional parameter. Defines the start of a `sprites` block. Only one `sprites` block may be defined per texture.
+Optional parameter. Defines the start of a `sprites` block.
 
-A `sprites` element may contain only one kind of parameter: the _sprite name_.
+May contain only one kind of parameter: the _sprite name_.
 
 #### sprite name
-Required _[x origin, y origin, width, height]_ in pixels. Defines an area of a texture to be used as an individual.
+Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]].
+
+Defines an area of a texture to be used as an individual sprite, as _[x origin, y origin, width, height]_ in pixels. 
 
 ```yaml
     pois:
@@ -86,4 +88,3 @@ Required _[x origin, y origin, width, height]_ in pixels. Defines an area of a t
             cafe: [0, 814, 32, 32]
             museum: [0, 518, 32, 32]
 ```
-Sprite names may be anything except the [[reserved keywords]].
