@@ -130,14 +130,12 @@ Our "stops" data structure is a way to define a relationship between two ranges 
 
 These values are interpreted contextually. In a `width` block, the values in each item are interpreted as `[zoom, meters]`. So the above example defines a value of 3m at zoom 12, 6m at zoom 14, and 9m at zoom 16 – values between those zoom levels will be interpreted linearly.
 
-#### `$zoom`
+## reserved keywords
 
-The `$zoom` keyword is available for use in [[filters]]. It is the only Tangram keyword with the `$` prefix.
+Our YAML parser detects certain keywords contextually based on the element or parameter in which they are used.
 
-```yaml
-outline:
-   filter: { $zoom: { min: 15 } }
-```
+Additionally, all of the named scene file elements are officially _reserved keywords_ and can't be used as element names.
+
 #### `function`
 
 Strings starting with `function` will be passed to the style builder as JavaScript in certain contexts: `color`, `width`, `order`, `interactive`, `visible`, `filter`, `size`, `fill`, and `stroke`.
@@ -147,15 +145,15 @@ Strings starting with `function` will be passed to the style builder as JavaScri
 width: function () { return 2.5 * Math.log(zoom); }
 ```
 
-## reserved keywords
+#### `$zoom`
 
-Our YAML parser detects certain keywords contextually based on the element or parameter in which they are used.
+The `$zoom` keyword is available for use in [[filters]]. It is the only Tangram keyword with the `$` prefix.
 
-Additionally, all of the named scene file elements are officially _reserved keywords_ and can't be used as element names.
+`$zoom` filters may be specified with optional `min` and `max` parameters.
 
-Here's a list of the reserved keywords:
-
-```
+```yaml
+outline:
+   filter: { $zoom: { min: 15, max: 20 } }
 ```
 
 ## multiline strings
