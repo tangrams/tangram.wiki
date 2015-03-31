@@ -1,7 +1,7 @@
-Tangram makes, right now, use of four built-in _rendering styles_, which are methods of constructing and coloring geometry. Each style, process a specific type of **data** into the need 3D **geometry** (known as tessellation process) for then be render using a specific **shader** pipeline.
+Tangram currently has four built-in _rendering styles_, which are methods of constructing and coloring geometry. Each style, process a specific type of **data** into the need 3D **geometry** (known as tessellation process) for then be render using a specific **shader** pipeline.
 
-- polygons: extrude vector maps into 3D geometries 
-- sprites: transform lines on vector maps into 3D splines
+- polygons: tessellate and extrude vector shapes into 3D geometries 
+- sprites: construct a box at a point location
 - text: construct billboards and textures to display text on a map
 - points: render point clouds on a map
 
@@ -14,7 +14,7 @@ styles:
 ```
 
 # Polygons style
-The *polygons* style requires a datasource containing coordinates connected by ways. If the ways are _closed shapes_, they can be extruded.
+The *polygons* style requires a datasource containing coordinates connected by lines. If a sequence of lines connects back onto its own starting point, it is a "closed" shape, and can be extruded into a 3D shape.
 
 ## `polygons` parameters
 Styles which are extensions of the `polygons` style can take the following parameters:
@@ -22,8 +22,8 @@ Styles which are extensions of the `polygons` style can take the following param
 * `texcoords`
 * `animated`
 * `blend`
-* `material` : see [[materials]]
-* `shaders` (s??) : see [[shaders]]
+* `materials` : see [[materials]]
+* `shaders`: see [[shaders]]
 
 ````yaml
 1
