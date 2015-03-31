@@ -126,9 +126,20 @@ duck # obviously a string
 
 Our "stops" data structure is a way to define a relationship between two ranges of values. It is defined as an array of two-item arrays, like so:
 
-`width: [[12, 3], [14, 6], [16, 9]]`
+`[[12, 3], [14, 6], [16, 9]]`
 
-These values are interpreted contextually. In a `width` block, the values in each item are interpreted as `[zoom, meters]`. So the above example defines a value of 3m at zoom 12, 6m at zoom 14, and 9m at zoom 16 – values between those zoom levels will be interpreted linearly.
+The first value in each pair is always a _zoom level_. The second value in each pair is interpreted contextually, with all of the constraints of the particular parameter. At other zoom levels, values will be interpolated linearly.
+
+For instance, in a `width` block, if no units are specified, each pair is interpreted as `[zoom, meters]`. The above example will define a value of 3m at zoom 12, 6m at zoom 14, and 9m at zoom 16. At zoom 13, the value will be 4.5m.
+
+Stops may be used in `color`, `width`, and `fov`.
+
+```yaml
+color: [[10, [0.3, 0.4, 0.3]], [14, [0.5, 0.825, 0.5]]]
+width: [[13, 0px], [14, 3px], [16, 5px], [18, 10px]]
+```
+
+Note that stops define settings to be used when tile geometry is built. Typically, this only happens when the tile is loaded, at a tile integer change (or sometimes halfway between integer zooms) – so incremental zooming won't cause style changes until the next tile is loaded.
 
 ## reserved keywords
 
