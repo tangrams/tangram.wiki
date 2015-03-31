@@ -1,4 +1,4 @@
-*This is the technical documentation for the "layers" block in Tangram's scene file. For a conceptual overview of the data and styles systems, see [[Overview: Datasources]], [[Overview: Filters]], and [[Overview: Styles]].*
+*This is the technical documentation for the "layers" block in Tangram's scene file. For a conceptual overview of the data and styles systems, see [[sources]], [[filters]], and the [[Styles Overview]].*
 
 ####`layers`
 The `layers` element is a required top-level element in the [[scene file]]. Individual layers are defined by a *layer name* under this element.
@@ -10,7 +10,7 @@ layers:
 ```
 
 ### layer name
-Required _string_. Can be anything except the [[reserved keywords]]. No default.
+Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
 
 ```yaml
 layers:
@@ -38,9 +38,9 @@ layers:
 ```
 
 ####sublayer name
-Optional _string_. Can be anything except the [[reserved keywords]]. No default.
+Optional _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
 
-Defines a _sublayer_. Sublayers can have all `layer` parameters except `data`, and can be nested. `style` and `filter` definitions are inherited, and match simultaneously – see the [[matching|Overview: Matching]] overview.
+Defines a _sublayer_. Sublayers can have all `layer` parameters except `data`, and can be nested. `style` and `filter` definitions are inherited, and match simultaneously – see the [[Filters Overview]].
 
 ```yaml
 layers:
@@ -63,7 +63,7 @@ layers:
 ## `data` parameters
 
 ####`source`
-Required _string_, naming one of the sources defined in the `sources` block.
+Required _string_, naming one of the sources defined in the [[sources]] block.
 
 ```yaml
 data:
