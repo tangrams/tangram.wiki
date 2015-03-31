@@ -12,27 +12,27 @@ See [[sources]].
 ####`styles`
 Optional parameter. The `styles` block defines rendering styles, which are composed of [[materials]] and [[shaders]].
 
-See [[Overview: Styles]] and [[styles]].
+See [[Styles Overview]] and [[styles]].
 
 ####`layers`
 Required parameter. The `layers` block divides the data into layers and assigns styling parameters.
 
-See [[Overview: Styles]], [[layers]], and [[styling rules]].
+See [[Styles Overview]], [[layers]], and [[styling rules]].
 
 ####`cameras`
 Optional parameter. The `cameras` block allows modifications to the view of the map.
 
-See [[Overview: Cameras]] and [[cameras]].
+See [[Cameras Overview]] and [[cameras]].
 
 ####`lights`
 Optional parameter. The `lights` block allows control of the lighting of the map.
 
-See [[Overview: Lights]] and [[lights]].
+See [[Lights Overview]] and [[lights]].
 
 ####`textures`
 Optional parameter. The `textures` block allows for advanced configuration of textures within [[materials]].
 
-See [[Overview: Materials]] and [[textures]].
+See [[Materials Overview]] and [[textures]].
 
 
 ## The basics
