@@ -2,15 +2,18 @@
 
 ##`textures`
 
-The `textures` element is an optional top-level element in the [[scene file]].
-textures have only one sub-element: the *texture name*.
+The `textures` element is an optional top-level element in the [[scene file]]. Textures allow image files to be used in the `ambient`, `diffuse`, `specular`, and `normal` parameters of a [[material]]. A texture requires, at the minimum, a `url` path and a `mapping` mode.
+
+The `texture` element has only one kind of sub-element: the *texture name*.
 
 ```yaml
 textures:
     pois:
         url: demos/images/marker.png
+        mapping: uv
     brick:
         url: demos/images/brick.jpg
+        mapping: uv
 ```
 
 #### texture names
@@ -19,9 +22,9 @@ Required _string_. Can be anything except the [[reserved keywords]]. No default.
 ### texture parameters
 
 #### `mapping`
-Optional _string_. `uv`, `planar`, `triplanar`, `spheremap`. Defaults to `spheremap`.
+Optional _string_, one of `uv`, `planar`, `triplanar`, or `spheremap`. Default is `spheremap`.
 
-The `spheremap` mapping can not be used for a texture used as a `normal` map.
+The `spheremap` mapping can't be used with a `normal` map.
 
 ```yaml
 material:
