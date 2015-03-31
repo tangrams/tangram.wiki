@@ -99,7 +99,7 @@ diffuse:
     mapping: spheremap
 ```
 
-If a texture is referenced by _name_, the `mapping` parameter must be defined in the _named [[texture]]_ block.
+If a texture is referenced by _name_, the `mapping` parameter must be defined in the associated _named [[texture|textures]]_ block.
 ```yaml
 textures:
     sky:
