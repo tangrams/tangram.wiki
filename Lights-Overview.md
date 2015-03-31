@@ -22,18 +22,19 @@ A material can define *diffuse*, *specular*, and *ambient* properties, which det
 
 So in order to get high specular we need a material with high specular values too; ambient light will only reflect from a material with an ambient property, and diffuse light bounces off of a diffuse material.
 
-[[Read more about our materials system here|Overview: Materials]].
+For more, see our [[Materials Overview]].
+
 ## Additive lighting
 
-Physics class refresher: In the RGB additive color model, all colors are made up of some proportion of red, green and blue.
+Physics class refresher: In the RGB additive color model, all colors can be made through some combination of red, green and blue.
 
-Colored light illuminates objects of the same color. Red light only illumuniates colors with red in them, and won't illuminate colors without any red included. The same goes for green and blue. All other colors are combinations of those three colors.
+Colored light illuminates objects of the same color. Red light only illuminates colors with red in them, and won't illuminate colors without any red included – the same goes for green and blue.
 
-White light is the combination of pure red, green, and blue, and includes all colors of light, the reverse of "subtractive" color, as seen in the print world – so white light illuminates objects of any color.
+In this model, the color white is the combination of pure red, green, and blue – so white light can illuminate objects of any color.
 
 (Black light only illuminates ravers, and is not included in the Blinn-Phong shading model.)
 
-Object materials define the colors of objects, per shading component. For example, a white diffuse light will illuminate a red diffuse material; a red diffuse light shining on a white diffuse surface will produce the same effect. Think of them as emittors and receptors.
+Object materials define the colors of objects, per shading component. So, a red diffuse light will illuminate a red diffuse color. And because white includes the color red, white diffuse light will illuminate a red diffuse material; likewise, a red diffuse light shining on a white diffuse surface produces the same effect. You can think of lights and materials as emitters and receptors.
 
 In the Blinn-Phong model, the separate light components are also additive. Importantly, a single material can define all three properties, and they can all interact together.
 
