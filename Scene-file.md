@@ -7,7 +7,7 @@ There are six top-level elements allowed in a scene. Each defines the beginning 
 ####`sources`
 Required parameter. The `sources` block identifies datasources.
 
-See [[Overview: Datasources]].
+See [[sources]].
 
 ####`styles`
 Optional parameter. The `styles` block defines rendering styles, which are composed of [[materials]] and [[shaders]].
