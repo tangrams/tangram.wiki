@@ -132,7 +132,7 @@ The first value in each pair is always a _zoom level_. The second value in each 
 
 For instance, in a `width` block, if no units are specified, each pair is interpreted as `[zoom, meters]`. The above example will define a value of 3m at zoom 12, 6m at zoom 14, and 9m at zoom 16. At zoom 13, the value will be 4.5m.
 
-Stops may be used in `color`, `width`, and `fov`.
+Stops may be used in `color`, `width`, `focal_length`, and `fov`.
 
 ```yaml
 color: [[10, [0.3, 0.4, 0.3]], [14, [0.5, 0.825, 0.5]]]
