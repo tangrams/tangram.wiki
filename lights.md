@@ -158,23 +158,23 @@ light1:
 
 #### `direction`
 
-This is the same as the _[directional light](#directional-light-properties)_'s `direction` property.
+This is the same as the _[directional light](#directional-light-properties)_'s [[direction|lights#direction]] property.
 
 #### `position`
 
-This is the same as the _[point light](#point-light-properties)_'s `position` property.
+This is the same as the _[point light](#point-light-properties)_'s [[position|lights#position]] property.
 
 #### `origin`
 
-This is the same as the _[point light](#point-light-properties)_'s `origin` property.
+This is the same as the _[point light](#point-light-properties)_'s [[origin|lights#origin]] property.
 
 #### `radius`
 
-This is the same as the _[point light](#point-light-properties)_'s `radius` property.
+This is the same as the _[point light](#point-light-properties)_'s [[radius|lights#radius]] property.
 
 #### `attenuation`
 
-This is the same as the _[point light](#point-light-properties)_'s `attenuation` property.
+This is the same as the _[point light](#point-light-properties)_'s [[attenuation|lights#attenuation]] property.
 
 #### `angle`
 
