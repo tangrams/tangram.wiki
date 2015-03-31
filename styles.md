@@ -1,4 +1,4 @@
-*This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see [[Overview: Styles]].*
+*This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see [[Styles Overview]].*
 
 ####`styles`
 The `styles` element is an optional top-level element in the [[scene file]]. Individual styles are defined by a *style name* under this element.
