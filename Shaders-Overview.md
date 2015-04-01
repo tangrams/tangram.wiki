@@ -16,9 +16,46 @@ This “shaders” are code using a “shading language” in our case, the open
 
 Each one of the [[styles|styles-overview]] on Tangram is related to both a geometry builder and a shader. The geometries that builders produce (from incoming data source) is formatted in a specific way and pushed to the GPU where the shader receive it, processed and display it. This series of process and steps is know as pipeline.
 
+### Geometry Builders
+
+```json
+{
+    "geometry": {
+         "type": "Polygon",
+         "coordinates": [
+             [
+                [ -74.017923, 40.711239 ],
+                [ -74.017853, 40.711423 ],
+                [ -74.017079, 40.711252 ],
+                [ -74.017149, 40.711069 ],
+                [ -74.017923, 40.711239 ]
+             ]
+         ]
+    },
+    "type": "Feature",
+    "id": "76abbd6eea",
+    "properties": {
+        "name": "Gateway Plaza 400",
+        "height": 88
+    }
+} 
+```
+
+In this step the data coming from the data source is located on a mercator projection, extruded and tessellated.
+
+![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/default-pipeline/geometry-builder.jpg)
+
+### Shader
+
 The Tangram Engine is design to let the user interact and modify this pipeline in specific points. In order to customize your own shaders is important first to know what this pipeline looks like and where you can change things.
 
-First of all there are three types of changes you can make:
+![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/default-pipeline/shader.jpg)
+
+Looking closely to the steps on the previous diagram you will note red arrows that correspond to the *position*, *normal*, *color* and *filter* steps. Those steps are moments where the user can add a `block` of code.
+
+There is another `block` type you can add call `global`. Global is a place to add **functions** and **global variables** that you may need.
+
+Beside blocks you will probably need to *define* macros or pass *uniforms*. You can do that with the following higher layer properties.
 
 * `defines`: let’s you define GLSL macros. 
 
@@ -36,5 +73,3 @@ shaders:
         u_color: vec3(.5, .5, .5)
         u_speed: 2.5
 ```
-
-* `blocks`: let’s you write *blocks* of code to be added in deferent points known as: `position`, `normal`, `color` and `filter`.
