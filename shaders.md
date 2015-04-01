@@ -21,17 +21,18 @@ styles:
         defines:
             EFFECT_GRAY: true
         uniforms:
-            u_color: vec3(.5, .5, .5)
+            u_color: [.5, .5, .5]
             u_speed: 2.5
         shaders:
             blocks:
                 globals: |
-            	    float getGrayscale(vec3 p) { return (p[0] + p[1] + p[2]) / 3.0; }
+            	    float getGrayscale(vec3 p) { return (p.r + p.g + p.b) / 3.0; }
+                position: |
+                    position.z *= (sin(position.z + u_time * u_speed) + 1.0);
                 color: |
-                    #if EFFECT_GRAY:
-                        color.rgb = getGrayscale(u_color);
+                    #ifdef EFFECT_GRAY
+                        color.rgb = vec3(getGrayscale(u_color));
                     #endif
-                position: position.z *= (sin(position.z + u_time * u_speed) + 1.0);
 ```
 
 ## `defines`
