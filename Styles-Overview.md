@@ -15,10 +15,10 @@ styles:
 
 All four styles can accept polygonal, linear, and point data – the data will be drawn differently depending on the style.
 
-# Polygons style
+## polygons
 The *polygons* style requires a datasource containing coordinates connected by lines. If the lines start and stop at different places, it is an "open" shape, and will be tessellated as a line. If a sequence of lines connects back onto its own starting point, it is a "closed" shape, and can be extruded into a 3D shape.
 
-## `polygons` parameters
+#### `polygons` parameters
 Styles which are extensions of the `polygons` style can take the following parameters:
 
 * `texcoords`
@@ -27,7 +27,7 @@ Styles which are extensions of the `polygons` style can take the following param
 * `materials` : see [[materials]]
 * `shaders`: see [[shaders]]
 
-## `polygons` shader specs
+#### `polygons` shader specs
 The `polygons` style allows [[shaders]] to be written which take advantage of certain unique attributes and uniforms.
 
 ## sprites
