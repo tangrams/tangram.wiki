@@ -80,3 +80,30 @@ styles:
         material:
             ...
 ```
+
+####`url`
+Optional _URL_. Imports a style definition from a URL. The URL should point to a YAML file that includes one or more style definitions, in the same format they appear under the top-level `styles` element in the [[scene file]].
+
+```yaml
+styles:
+    halftone:
+        url: halftone.yaml
+```
+
+In `halftone.yaml`:
+```yaml
+halftone:
+    extends: polygons
+    ...
+```
+
+####`name`
+Optional _string_. Can be used in conjunction with the `url` parameter to import a style into the scene under a different name. By default, the `url` parameter attempts to import a style with the same name it appears under; the `name` parameter overrides that.
+
+Add a style to the scene named `toner`, by importing a style named `halftone` from the file `halftone.yaml`:
+```yaml
+styles:
+    toner:
+        url: halftone.yaml
+        name: halftone
+```
