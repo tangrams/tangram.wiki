@@ -41,13 +41,13 @@ Each one of the [[styles|styles-overview]] on Tangram is related to both a geome
 
 In this step the data coming from the data source is located on a mercator projection, extruded and tessellated.
 
-![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/default-pipeline/geometry-builder.jpg)
+![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/geometry-builder.jpg)
 
 ### Shader
 
 The Tangram Engine is design to let the user interact and modify this pipeline in specific points. In order to customize your own shaders is important first to know what this pipeline looks like and where you can change things.
 
-![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/default-pipeline/shader.jpg)
+![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/shader.jpg)
 
 Looking closely to the steps on the previous diagram you will note some red arrows, they correspond to the *position*, *normal*, *color* and *filter* steps. Those steps are moments where the user can add a `block` of code.
 
