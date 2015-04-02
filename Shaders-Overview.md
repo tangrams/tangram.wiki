@@ -49,25 +49,112 @@ The Tangram Engine is design to let the user interact and modify this pipeline i
 
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/default-pipeline/shader.jpg)
 
-Looking closely to the steps on the previous diagram you will note red arrows that correspond to the *position*, *normal*, *color* and *filter* steps. Those steps are moments where the user can add a `block` of code.
+Looking closely to the steps on the previous diagram you will note some red arrows, they correspond to the *position*, *normal*, *color* and *filter* steps. Those steps are moments where the user can add a `block` of code.
 
-There is another `block` type you can add call `global`. Global is a place to add **functions** and **global variables** that you may need.
+There is another `block` type call `global`, where the user can add global variables and functions to be use further into another block. 
 
-Beside blocks you will probably need to *define* macros or pass *uniforms*. You can do that with the following higher layer properties.
+#### `position`
 
-* `defines`: let’s you define GLSL macros. 
+#### `normal`
 
-```glsl
+#### `color`
+
+#### `filter`
+
+#### Defines and Uniforms
+
+Beside the pre-defines blocks points, the user have the option to *define* macros or pass *uniforms* to both the vector and fragment shader. That can be done with the following higher layer properties.
+
+**Defines** are GLSL preprocessor statements, which are injected into shader code at compilation time. The `defines` block allows you to set and define custom statements, useful for changing the functionality of a shader without modifying the shader code directly.
+
+For more on defines, see [link](link).
+
+```yaml
 shaders:
     defines:
         EFFECT_NOISE_ANIMATED: true
 ```
 
-* `uniforms`: let’s you pass uniforms of different types. Ex: 
+The following is a list of reserved defines used by the Tangram Engine:
 
-```glsl
+```
+TEXTURE_COORDS
+FEATURE_SELECTION
+WORLD_POSITION_WRAP
+
+TANGRAM_MATERIAL_EMISSION
+TANGRAM_MATERIAL_EMISSION_TEXTURE
+TANGRAM_MATERIAL_EMISSION_TEXTURE_UV
+TANGRAM_MATERIAL_EMISSION_TEXTURE_PLANAR
+TANGRAM_MATERIAL_EMISSION_TEXTURE_TRIPLANAR
+TANGRAM_MATERIAL_EMISSION_TEXTURE_SPHEREMAP
+TANGRAM_MATERIAL_AMBIENT
+TANGRAM_MATERIAL_AMBIENT_TEXTURE
+TANGRAM_MATERIAL_AMBIENT_TEXTURE_UV
+TANGRAM_MATERIAL_AMBIENT_TEXTURE_PLANAR
+TANGRAM_MATERIAL_AMBIENT_TEXTURE_TRIPLANAR
+TANGRAM_MATERIAL_AMBIENT_TEXTURE_SPHEREMAP
+TANGRAM_MATERIAL_DIFFUSE
+TANGRAM_MATERIAL_DIFFUSE_TEXTURE
+TANGRAM_MATERIAL_DIFFUSE_TEXTURE_UV
+TANGRAM_MATERIAL_DIFFUSE_TEXTURE_PLANAR
+TANGRAM_MATERIAL_DIFFUSE_TEXTURE_TRIPLANAR
+TANGRAM_MATERIAL_DIFFUSE_TEXTURE_SPHEREMAP
+TANGRAM_MATERIAL_SPECULAR
+TANGRAM_MATERIAL_SPECULAR_TEXTURE
+TANGRAM_MATERIAL_SPECULAR_TEXTURE_UV
+TANGRAM_MATERIAL_SPECULAR_TEXTURE_PLANAR
+TANGRAM_MATERIAL_SPECULAR_TEXTURE_TRIPLANAR
+TANGRAM_MATERIAL_SPECULAR_TEXTURE_SPHEREMAP
+TANGRAM_MATERIAL_NORMAL_TEXTURE
+TANGRAM_MATERIAL_NORMAL_TEXTURE_UV
+TANGRAM_MATERIAL_NORMAL_TEXTURE_PLANAR
+TANGRAM_MATERIAL_NORMAL_TEXTURE_TRIPLANAR
+TANGRAM_LIGHTING_VERTEX
+TANGRAM_LIGHTING_FRAGMENT
+TANGRAM_POINTLIGHT_ATTENUATION_EXPONENT
+TANGRAM_POINTLIGHT_ATTENUATION_INNER_RADIUS
+TANGRAM_POINTLIGHT_ATTENUATION_OUTER_RADIUS
+TANGRAM_SPOTLIGHT_ATTENUATION_EXPONENT
+TANGRAM_SPOTLIGHT_ATTENUATION_INNER_RADIUS
+TANGRAM_SPOTLIGHT_ATTENUATION_OUTER_RADIUS
+```
+
+**Uniforms**, on other side, are declared as key-value pairs; types are inferred by the [[YAML]] parser, and the corresponding uniform declarations are injected into the shaders automatically.
+
+```yaml
 shaders:
     uniforms:
         u_color: vec3(.5, .5, .5)
         u_speed: 2.5
+```
+
+The following are default uniforms present on the _vertex_ and _fragment_ shaders:
+
+```glsl
+uniform mat4 u_model;
+uniform mat4 u_modelView;
+uniform mat3 u_normalMatrix;
+
+uniform vec2 u_resolution;
+uniform vec2 u_aspect;
+uniform vec2 u_map_center;
+uniform vec2 u_tile_origin;
+
+uniform float u_meters_per_pixel;
+uniform float u_map_zoom;
+uniform float u_time;
+```
+
+The following _varyings_ are pass from the _vertex_ to the _fragment_ shader:
+
+```glsl
+varying vec4 v_position;
+varying vec3 v_normal;
+varying vec4 v_color;
+varying vec4 v_world_position;
+
+#if defined(TEXTURE_COORDS)
+varying vec2 v_texcoord;
+#endif
 ```
