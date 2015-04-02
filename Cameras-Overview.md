@@ -10,14 +10,10 @@ Apart from this, our cameras should be recognizable to anyone familiar with 3D. 
 
 ## Camera types
 
-Tangram has three camera types: `perspective`, `isometric`, and `flat`.
+Tangram has three camera types: `perspective`, `isometric`, and `flat`. In most ways they are like typical 3D cameras, with some limitations and enhancements to make them better suited to a web map context. For instance, for now you can't tilt or rotate them. Also, their position is set as _[lat, long, zoom]_ instead of in 3D coordinates.
 
 ### perspective camera
-
-In most ways the **perspective** camera functions like a typical 3D camera – it has a position, a field of view, and a focal length. Unlike normal 3D cameras, you can't tilt or rotate it. It also has a number of unique parameters, including `zoom_level` and `vanishing_point`.
-
-
-[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/perspective.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/perspective.yaml)
+The **perspective** camera is the most like a 3D camera, but with some unique parameters, including `focal_length` and `vanishing_point`.
 
 ```yaml
 cameras:
@@ -25,29 +21,32 @@ cameras:
         type: perspective
 ```
 
-#### `zoom_level`
-The `zoom_level` parameter effectively allows the other parameters of the perspective camera to peg themselves to a particular field of view, and to modify themselves to maintain it. For instance, if you change the camera's focal length, the camera will modify its position automatically to maintain a consistent view area, and therefore a consistent zoom level. (You might know this trick as a "dolly zoom", first used in Hitchcock's Vertigo, and frequently used by Kubrick.)
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/perspective.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/perspective.yaml)
+
+#### `focal_length`
+The `focal_length` parameter is connected to the camera's height, and they modify each other in order to maintain a consistent view area. This allows the "zoom level" of a particular map view to remain constant unless changed directly. (You might know this trick as a "dolly zoom", first used in Hitchcock's Vertigo, and frequently used by Kubrick.)
+
+The effect of changing the `focal_length` is therefore identical to scaling the height of all 3D objects in the scene, but without changing the geometry at all.
 
 Here's a diagram of a typical perspective view:  
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/perspective.jpg)
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/perspective-view.jpg)
 
-Here, the focal length is decreased, and the camera moves toward the model, to keep the field of view consistent:  
+With our perspective camera, if you decrease the `focal_length`, the camera will move toward the model, to keep the field of view consistent:  
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/zoom.jpg)
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/zoom-view.jpg)
-
 
 ```yaml
 cameras:
     camera1:
         type: perspective
-        zoom-level: 15
+        focal_length: 2
 ```
 
-Note that this functionality is always on in Tangram, even if you don't specify a `zoom_level` in the scene file. This is because we are using standard map interface conventions, which include a "zoom level" by default.
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/focallength.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/focallength.yaml)
 
 #### `vanishing_point`
-The perspective camera also allows the apparent origin of perspective (aka the vanishing point) to be changed – this produces an effect you would normally only get by pointing the camera somewhere else and then cropping the resulting image.
+The perspective camera also allows the apparent origin of perspective (aka the vanishing point) to be changed – this produces an effect you would normally only get by pointing the camera somewhere else and cropping the resulting view.
 
 [ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/origin.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/origin.yaml)
 
@@ -57,6 +56,9 @@ cameras:
         type: perspective
         vanishing_point: [1000,-1000]
 ```
+
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/vanishingpoint.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/vanishingpoint.yaml)
+
 ### isometric camera
 
 More properly called an orthographic or parallel projection, the **isometric** camera can be thought of as a perspective camera with an infinitely long focal length. It produces a flattened perspective that can resemble satellite photos, or the view through a telephoto lens.
@@ -75,8 +77,6 @@ cameras:
 
 The isometric camera allows modification to the orthographic axis, to produce effects which would normally require moving and rotating the camera.
 
-[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/axis.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/axis.yaml)
-
 ```yaml
 cameras:
     camera1:
@@ -84,14 +84,16 @@ cameras:
         axis: [1, 1]
 ```
 
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/axis.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/axis.yaml)
+
 ## flat camera
 
 The **flat** camera is a shortcut to a view which can be produced by the other two cameras, but is simpler to setup and use. It has no 3D perspective at all, and shows a perfectly flat top-down view of your map.
-
-[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/flat.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/flat.yaml)
 
 ```yaml
 cameras:
     camera1:
         type: flat
 ```
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/flat.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/flat.yaml)
+
