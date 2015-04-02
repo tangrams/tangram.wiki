@@ -10,7 +10,7 @@ Apart from this, our cameras should be recognizable to anyone familiar with 3D. 
 
 ## Camera types
 
-Tangram has three camera types: perspective, isometric, and flat.
+Tangram has three camera types: `perspective`, `isometric`, and `flat`.
 
 ### perspective camera
 
