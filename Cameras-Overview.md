@@ -43,7 +43,7 @@ cameras:
         focal_length: 2
 ```
 
-[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/focallength.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/focallength.yaml)
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/focal_length.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/focal_length.yaml)
 
 #### `vanishing_point`
 The perspective camera also allows the apparent origin of perspective (aka the vanishing point) to be changed – this produces an effect you would normally only get by pointing the camera somewhere else and cropping the resulting view.
@@ -55,7 +55,7 @@ cameras:
         vanishing_point: [1000,-1000]
 ```
 
-[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/vanishingpoint.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/vanishingpoint.yaml)
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/vanishing_point.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/vanishing_point.yaml)
 
 ### isometric camera
 
