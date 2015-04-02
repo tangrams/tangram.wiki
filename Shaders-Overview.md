@@ -55,11 +55,120 @@ There is another `block` type call `global`, where the user can add global varia
 
 #### `position`
 
+```yaml
+styles:
+    buildings:
+        extends: polygons
+        animated: true
+        material:
+            ambient: 1.0
+            diffuse: 1.0
+        shaders:
+            blocks:
+                position: |
+                    vec3 pos = v_world_position.xyz*0.1;
+                    if(position.z > 0.){
+                        position.xyz += vec3(cos(pos.x+u_time)*5.,
+                                         sin(pos.y+u_time)*5.,
+                                         sin(pos.x+u_time)*10.+
+                                         cos(pos.y+u_time)*5. );
+                    }
+```
+
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/position.png) ](http://tangrams.github.io/tangram-docs-assets/?shaders/position.yaml)
+
 #### `normal`
+
+```yaml
+styles:
+    buildings:
+        extends: polygons
+        animated: true
+        material:
+            ambient: 1.0
+            diffuse: 1.0
+        shaders:
+            blocks:
+                normal: |
+                    vec3 pos = v_world_position.xyz*0.1;
+                    normal.xyz += vec3( cos(pos.x+u_time)+
+                                        cos(pos.x*0.5+u_time*2.0),
+                                        sin(pos.y*2.0+u_time*0.4)*0.54+
+                                        sin(pos.y*1.5+u_time*0.7),
+                                        sin(pos.z*0.7+u_time*1.5)+
+                                        cos(pos.z+u_time)*1.1 )*0.5;
+                    normal = normalize(normal);
+```
+
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/normal.png) ](http://tangrams.github.io/tangram-docs-assets/?shaders/normal.yaml)
 
 #### `color`
 
+```yaml
+styles:
+    buildings:
+        extends: polygons
+        animated: true
+        material:
+            ambient: 1.0
+            diffuse: 1.0
+        shaders:
+            blocks:
+                globals: |
+                    float random(in vec3 _st){ 
+                        return fract(sin(dot(_st.xyz,
+                                             vec3(12.9898,78.233,32.4355)))* 
+                            43758.5453123);
+                    }
+
+                    vec3 hsb2rgb( in float hue, in float sat, in float bri ){
+                        vec3 rgb = clamp(abs(mod(hue*6.0+vec3(0.0,4.0,2.0),
+                                                 6.0)-3.0)-1.0, 
+                                         0.0, 
+                                         1.0 );
+                        rgb = rgb*rgb*(3.0-2.0*rgb);
+                        return bri * mix(vec3(1.0), rgb, sat);
+                    }
+                color: |
+                    vec3 pos = v_world_position.xyz*0.05;
+                    color.xyz *= hsb2rgb( random(abs(floor(pos))) , .5, .8 );
+```
+
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/color.png) ](http://tangrams.github.io/tangram-docs-assets/?shaders/color.yaml)
+
 #### `filter`
+
+```yaml
+styles:
+    buildings:
+        extends: polygons
+        animated: true
+        material:
+            ambient: 1.0
+            diffuse: 1.0
+        shaders:
+            blocks:
+                globals: |
+                    float random(in vec3 _st){ 
+                        return fract(sin(dot(_st.xyz,
+                                             vec3(12.9898,78.233,32.4355)))* 
+                            43758.5453123);
+                    }
+
+                    vec3 hsb2rgb( in float hue, in float sat, in float bri ){
+                        vec3 rgb = clamp(abs(mod(hue*6.0+vec3(0.0,4.0,2.0),
+                                                 6.0)-3.0)-1.0, 
+                                         0.0, 
+                                         1.0 );
+                        rgb = rgb*rgb*(3.0-2.0*rgb);
+                        return bri * mix(vec3(1.0), rgb, sat);
+                    }
+                filter: |
+                    vec3 pos = v_world_position.xyz*0.05;
+                    color.xyz = hsb2rgb( random(abs(floor(pos))) , .5, .8 );
+```
+
+[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/filter.png) ](http://tangrams.github.io/tangram-docs-assets/?shaders/filter.yaml)
 
 #### Defines and Uniforms
 
