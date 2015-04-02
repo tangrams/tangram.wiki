@@ -43,6 +43,9 @@ cameras:
         type: perspective
         zoom-level: 15
 ```
+
+Note that this functionality is always on in Tangram, even if you don't specify a `zoom_level` in the scene file. This is because we are using standard map interface conventions, which include a "zoom level" by default.
+
 #### `vanishing_point`
 The perspective camera also allows the apparent origin of perspective (aka the vanishing point) to be changed – this produces an effect you would normally only get by pointing the camera somewhere else and then cropping the resulting image.
 
