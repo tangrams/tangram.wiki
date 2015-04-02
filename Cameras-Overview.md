@@ -48,8 +48,6 @@ cameras:
 #### `vanishing_point`
 The perspective camera also allows the apparent origin of perspective (aka the vanishing point) to be changed – this produces an effect you would normally only get by pointing the camera somewhere else and cropping the resulting view.
 
-[ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/cameras/origin.png) ](http://tangrams.github.io/tangram-docs-assets/?cameras/origin.yaml)
-
 ```yaml
 cameras:
     camera1:
