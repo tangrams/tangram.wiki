@@ -28,13 +28,16 @@ style:
 ####`order`
 Required _integer_ or _function_. No default.
 
-Sets the drawing order of the layer, to be used in case of depth collisions. Higher-ordered layers will be drawn over lower-ordered layers.
+Sets the drawing order of the layer, to be used in case of depth collisions. Higher-ordered layers will be drawn over lower-ordered layers. This value inherits _additively_ to any sublayers.
 
 ```yaml
 layers:
     roads:
         style:
             order: 1
+        sublayer:
+            style:
+                order: 1   # this layer's order is now 2
 ```
 
 ####`interactive`
