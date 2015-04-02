@@ -55,6 +55,8 @@ There is another `block` type call `global`, where the user can add global varia
 
 #### `position`
 
+In this block you can move vertices of the geometry. This block will be added to the *vertex* shader and have access to the `vec4` call `position` variable. Is important to remember that the format of it is: `vec4(x, y, z, w)`. In the bellow example the top vertices of the building are beeb displace in at different frequencies.
+
 ```yaml
 styles:
     buildings:
@@ -78,6 +80,8 @@ styles:
 [ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/position.png) ](http://tangrams.github.io/tangram-docs-assets/?shaders/position.yaml)
 
 #### `normal`
+
+In this `block` you can change the `normal` value of a surface pixel by pixel, because this is happening on the pixel or fragment shader. The `normal` variable is a `vec3(x, y, z)`. If you pay attention to what's happening on the example you will note two lights (blue and purple). One on each side of the screen. The surface normals of the buildings are been modify on the fly, to look in a different direction, that cause the changing on color. 
 
 ```yaml
 styles:
@@ -103,6 +107,8 @@ styles:
 [ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/normal.png) ](http://tangrams.github.io/tangram-docs-assets/?shaders/normal.yaml)
 
 #### `color`
+
+In this `block` you can change the `color` value of a surface pixel by pixel, because this is happening on the pixel or fragment shader. The `color` variable is a `vec4(r,g,b,a)`. Is important to remember that this change is previous to the computation of the lighting. If you see the above examples you will note that one sides of the buildings are shaded regarding their color.
 
 ```yaml
 styles:
@@ -137,6 +143,8 @@ styles:
 [ ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/shaders/color.png) ](http://tangrams.github.io/tangram-docs-assets/?shaders/color.yaml)
 
 #### `filter`
+
+In this `block` you can change the `color` value after the lightening of a surface pixel by pixel, because this is happening on the pixel or fragment shader. The `color` variable is a `vec4(r,g,b,a)`. Because this change is happening  after the lighting overwriting this values will not have light calculations. This is the right place to apply `filter` effect like crosshatching, lookup tables and halftones, etc.
 
 ```yaml
 styles:
