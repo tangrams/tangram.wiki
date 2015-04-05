@@ -43,7 +43,7 @@ layers:
 ####`interactive`
 Optional _boolean_ or _function_ returning `true` or `false`. Default is `false`.
 
-When `true`, activates _Feature Selection_ – this will display a small popup with the name of the feature under the cursor, if it exists.
+When `true`, activates _Feature Selection_ – the feature can be queried via the [[Javascript API]].
 
 ```yaml
 style:
