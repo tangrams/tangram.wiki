@@ -99,14 +99,14 @@ lights:
         position: [0px, 0px, -700px]
         origin: camera
 
-    worldlight-list:
+    worldlight-ground:
         type: point
-        position: [40.70531887544228,-74.00976419448853, 500m]
-        origin: world
+        position: [ 0m, 100m, 500m ]
+        origin: ground
 
-    worldlight-object:
+    worldlight-world:
         type: point
-        position: { lat: 40.70531887544228, lng: -74.009764194488530 }
+        position: [-74.00976419448853, 40.70531887544228, 500m]
         origin: world
 
 ```
