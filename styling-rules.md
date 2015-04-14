@@ -71,7 +71,7 @@ Sets the visibility of the layer. Handy for manipulation via the [[JavaScript AP
 
 ```yaml
 style:
-    visibility: false
+    visibile: false
 ```
 
 ####`color`
