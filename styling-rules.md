@@ -182,25 +182,32 @@ style:
 ```
 
 ####`typeface`
-Required _string_, naming a typeface. No default.
+Required _string_, naming either a _typeface_ or a _properties group_ specifying multiple properties at once. No default.
 
 Sets the typeface of the label.
 
 ```yaml
-style:
-    font:
-        typeface: Ariel
+font:
+    typeface: Ariel
 ```
 
+```yaml
+font:
+    typeface: italic bold 1.5em Futura
+```
+
+```yaml
+font:                                                                               
+     typeface: bold 20pt Courier
+```
 ####`fill`
 Optional _color_. Follows the specs of [[color|styling-rules#color]]. Default is `[0, 0, 0]`.
 
 Sets the fill color of the label.
 
 ```yaml
-style:
-    font:
-        fill: black
+font:
+    fill: black
 ```
 
 ####`stroke`
@@ -209,7 +216,16 @@ Optional _color_. Follows the specs of [[color|styling-rules#color]]. Default is
 Sets the stroke color of the label.
 
 ```yaml
-style:
-    font:
-        stroke: white
+font:
+    stroke: white
+```
+
+####`capitalized`
+Optional _Boolean_, `true` or `false`.
+
+Writes labels in all caps.
+
+```yaml
+font:
+    capitalized: true
 ```
