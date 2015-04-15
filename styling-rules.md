@@ -197,7 +197,7 @@ font:
 ```
 
 ```yaml
-font:                                                                               
+font:
      typeface: bold 20pt Courier
 ```
 ####`fill`
