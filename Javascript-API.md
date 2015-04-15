@@ -31,7 +31,10 @@ Each object contains sub-objects which correlate to each element's subelements a
            active: true}
 ```
 
+If changes are made to the `config` object, you must call `scene.updateConfig()` for them to take effect.
+
 #### `requestRedraw()`
+Requests an update to the drawn map. If `animated: true` is set, this happens once per frame automatically.
 
 #### `getActiveCamera()`
 
