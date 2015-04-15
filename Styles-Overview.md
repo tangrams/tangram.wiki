@@ -54,6 +54,9 @@ The style of the text is also specified in the scene file.
 #### `text` parameters
 Styles which are extensions of the `text` style can take the following parameters:
 
+#### `text_source`
+Defaults to "name", accepts other parameter name or function.
+
 ````yaml
 ```
 
