@@ -37,7 +37,7 @@ Other datasources may have different URL schemes:
 sources:
     local:
         type: 'GeoJSONTileSource'
-        url: 'localhost:8000//tiles/{x}-{y}-{z}.json'
+        url: 'http://localhost:8000/tiles/{x}-{y}-{z}.json'
 ```
 
 ##### layers
