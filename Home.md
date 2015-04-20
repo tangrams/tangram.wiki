@@ -10,7 +10,6 @@ Here are a few demos of the library in action:
 - **[gui color-picker](http://tangrams.github.io/gui-demo/)** ([repo](https://github.com/tangrams/gui-demo))
 - **[fancy shaders](http://tangrams.github.io/shaders-demo/)** ([repo](https://github.com/tangrams/shaders-demo))
 - **[highways](http://tangrams.github.io/highways-demo/)** ([repo](https://github.com/tangrams/highways-demo))
-- **[openstreetmap demos](http://tangrams.github.io/osm-webgl-demos/)** ([repo](https://github.com/tangrams/osm-webgl-demos))
 
 ### Concept Overviews
 
