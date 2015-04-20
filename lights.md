@@ -43,7 +43,7 @@ lights:
 
 #### `ambient`
 
-Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Defaults to `0`.
+Optional parameter. _number_, `[R, G, B]`, _hex-color_, or _css color name_. Numerical values go from `0` to `1`. Defaults to `0`.
 
 ```yaml
     light1:
@@ -54,7 +54,7 @@ Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Nume
 
 #### `diffuse`
 
-Optional parameter. _number_, `[R, G, B]`, `hex-color`, or `css color name`. Numerical values go from `0` to `1`. Defaults to `1`.
+Optional parameter. _number_, `[R, G, B]`, _hex-color_, or _css color name_. Numerical values go from `0` to `1`. Defaults to `1`.
 
 ```yaml
 light1:
@@ -64,7 +64,7 @@ light1:
 
 #### `specular`
 
-Optional parameter. _number_, `[R, G, B]`, `hex-color` or `css color name`. Numerical values go from `0` to `1`. Default is `0`.
+Optional parameter. _number_, `[R, G, B]`, _hex-color_, or _css color name_. Numerical values go from `0` to `1`. Default is `0`.
 
 ```yaml
 light1:
