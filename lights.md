@@ -74,6 +74,16 @@ light1:
     specular: ‘#FFFF99’
 ```
 
+#### `visible`
+
+Optional _Boolean_. Allows a defined light to be disabled or enabled through the JavaScript API.
+
+```yaml
+light1:
+    type: point
+    visible: false
+```
+
 ## Directional light properties
 
 #### `direction`
