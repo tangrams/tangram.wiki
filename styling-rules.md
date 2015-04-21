@@ -211,13 +211,18 @@ font:
 ```
 
 ####`stroke`
-Optional _color_. Follows the specs of [[color|styling-rules#color]]. Default is `[1.0, 1.0, 1.0]`.
+Optional _color_ or _{color, width}_. _colors_ follow the specs of [[color|styling-rules#color]]. Default is `[1.0, 1.0, 1.0]`.
 
-Sets the stroke color of the label.
+Sets the stroke color (and optionally, width) of the label.
 
 ```yaml
 font:
     stroke: white
+```
+
+```yaml
+font:
+    stroke: { color: white, width: 2px }
 ```
 
 ####`capitalized`
