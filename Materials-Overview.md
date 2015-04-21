@@ -14,10 +14,11 @@ lights:
         diffuse: white
         specular: white
 
-material:
-    diffuse: 0.5
-    ambient: 0
-    specular: 0
+stylename:
+    material:
+        diffuse: 0.5
+        ambient: 0
+        specular: 0
 ```
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/diffuse-surface.png)
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/diffuse.png)
@@ -34,12 +35,13 @@ lights:
         diffuse: white
         specular: white
 
-material:
-    emission: 0
-    ambient: 0.5
-    diffuse: 0
-    specular: 0
-    shininess: 0.2
+stylename:
+    material:
+        emission: 0
+        ambient: 0.5
+        diffuse: 0
+        specular: 0
+        shininess: 0.2
 ```
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/ambient-surface.png)
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/ambient.png)
@@ -59,11 +61,12 @@ lights:
         diffuse: white
         specular: white
 
-material:
-    diffuse: 0.0
-    ambient: 0
-    specular: 0.5
-    shininess: 2.0
+stylename:
+    material:
+        diffuse: 0.0
+        ambient: 0
+        specular: 0.5
+        shininess: 2.0
 ```
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/specular-surface.png)
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/specular.png)
@@ -84,10 +87,11 @@ lights:
         diffuse: 0
         specular: 0
 
-material:
-    emission: [.9,.9,.9]
-    ambient: 0
-    diffuse: 0.0
+stylename:
+    material:
+        emission: [.9,.9,.9]
+        ambient: 0
+        diffuse: 0.0
 ```
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/emission-surface.png)
 ![](https://raw.githubusercontent.com/tangrams/tangram-docs-assets/gh-pages/material/emission.png)
