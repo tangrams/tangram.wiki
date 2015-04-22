@@ -1,6 +1,6 @@
 Tangram is designed to work with vector tiles in a number of formats. Data sources are specified in the `sources` block of Tangram's scene file. Once a datasource is specified, **filters** allow you to style different parts of your data in different ways.
 
-The Tangram scene file uses filters in two ways: as top-level **layer filters** and lower-level **subfilters**.
+The Tangram scene file uses filters in two ways: as top-level **layer filters** and lower-level **feature filters**.
 
 ## Layer filters
 
@@ -36,9 +36,9 @@ layers:
 
 Now all styles in the "roads" layer will apply only to data matching the filter.
 
-## Subfilters
+## Feature filters
 
-Once a top-level filter has been applied, subfilters can be applied, to further narrow down the data of interest:
+Once a top-level filter has been applied, feature-level filters can be applied, to further narrow down the data of interest:
 
 ```yaml
 layers:
@@ -51,11 +51,88 @@ layers:
         style: ...
 ```
 
-Specifying a filter at this level means that only roads with the attribute "kind" and value "highway" will pass through to the styles.
+Specifying a filter at this level means that within the "roads" layer, only features with the property "kind" and value "highway" will pass through to the styles.
+
+Feature filters can match any named feature property in the data, as well as a few special _reserved keywords_.
+
+#### Feature properties
+
+Feature properties in a GeoJSON datasource are listed in a JSON member specifically named "properties":
+
+```json
+{
+    "type": "Feature",
+    "id": "248156318",
+    "properties": {
+        "kind": "commercial"
+        "area": 12148,
+        "height": 63.4000000
+    }
+```
+
+Feature filters can match any of these named properties, either exactly or with conditions returned by a function:
+
+```yaml
+filter:
+    kind: residential
+```
+
+```yaml
+filter:
+    function() {
+```
+
+#### Shortcuts
+
+We support a number of filter functions, including `min`, `max`, `not`, `any`, `all`, and `none` (which is a shortcut for `not: { `any`: [] }`.
+
+```yaml
+filter:
+    area: { max: 10000 }
+
+filter: { height: { min: 100 } }
+
+filter:
+    all:
+        - kind: museum
+        - function() { return feature.area > 100000 }
+
+filter:
+    none: { kind: [bar, pub] }
+
+filter:
+```
+
+Matching against a _list_ implies `any`. These two filters are equivalent:
+
+```yaml
+filter: { kind: [park, forest] }
+
+filter:
+    any:
+        - kind: park
+        - kind: forest
+```
+
+#### Other keywords
+We also allow a few special keywords:
+
+- `$zoom` matches the current zoom level
+- `$geometry` matches the feature's geometry type, for cases when a featureCollection includes more than one type of kind of geometry.
+
+```yaml
+filter: { $zoom: { min: 10 } }
+
+filter:
+    $zoom: { min: 12 }
+    $geometry: polygon
+
+filter: { $geometry: point }
+```
 
 #### Sublayer filters
 
-A filter can also be applied to a sublayer:
+Feature filters can also be applied to a sublayer:
 
 ```yaml
 layers:
@@ -68,7 +145,7 @@ layers:
             style: ...
 ```
 
-Here, a sublayer named `highway` is declared, with its own `filter` and `style`. With this setup, the first `style` block will apply to all roads, and the second `style` block will apply only to roads which match `kind: highway`.
+Here, a sublayer named `highway` is declared, with its own `filter` and `style`. With this setup, the first `style` block will apply to all features in the "roads" layer, and the second `style` block will apply only to roads which match `kind: highway`.
 
 #### Inheritance
 
@@ -79,15 +156,27 @@ Because higher-level filters continue to apply at lower levels, higher-level sty
 In some cases, filters at the same level may return overlapping results:
 
 ```yaml
-layers:
-    roads:
-        data: { source: osm }
-        highway:
-            filter: { kind: highway }
-            style: { color: red }
-        bridges:
-            filter: { kind: bridge }
-            style: { color: blue }
+roads:
+    data: { source: osm }
+    highway:
+        filter: { kind: highway }
+        style: { color: red }
+    bridges:
+        filter: { kind: bridge }
+        style: { color: blue }
 ```
 
-With this style, if any section of road is both a "highway" and a "bridge", it will match twice. Because YAML technically has an "orderless" structure, in the case of collisions there's no guarantee that one style will consistently be shown over another.
+With this style, if any section of road is both a "highway" and a "bridge", it will match twice. Because YAML lists are technically "orderless", there's no way to guarantee that one of these styles will consistently be shown over the other. The solution here is to restructure the styles so that each case matches explicitly:
+
+```yaml
+roads:
+    highway:
+        filter: { kind: highway }
+        style: { color: red }
+        highway-bridges:
+            filter: { kind: bridge }
+            style: { color: blue }
+    other-bridges:
+        filter: { kind: bridge, not: { kind: highway} }
+        style: { color: green }
+```
