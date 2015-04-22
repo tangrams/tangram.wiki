@@ -182,9 +182,15 @@ style:
 ```
 
 ####`typeface`
-Required _string_, naming either a _typeface_ or a _properties group_ specifying multiple properties at once. No default.
+Required _string_, naming either a _typeface_ or a _font declaration_. Sets the typeface or font of the label. No default.
 
-Sets the typeface of the label.
+A _font_ declaration has the format _style_, _weight_, _size_, _typeface_. The properties mostly follow standard CSS conventions for font-style, font-weight, and font-family. All properties are optional.
+
+- _style_ may be `italic`, `oblique`, or `normal`.
+- _weight_ may be `lighter`, `normal`, `bold`, `bolder`, or an _int_ from 100-900.
+- _size_ may specified in `px`.
+- _typeface_ may be any typeface available in the browser.
+
 
 ```yaml
 font:
