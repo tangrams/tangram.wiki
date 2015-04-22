@@ -171,7 +171,7 @@ style:
 ## font parameters
 
 ####`size`
-Required _number_, in `px`. No default.
+Required _number_, in `px`, `pt`, or `em`. No default.
 
 Sets the size of the label.
 
@@ -188,7 +188,7 @@ A _font_ declaration has the format _style_, _weight_, _size_, _typeface_. The p
 
 - _style_ may be `italic`, `oblique`, or `normal`.
 - _weight_ may be `lighter`, `normal`, `bold`, `bolder`, or an _int_ from 100-900.
-- _size_ may specified in `px`.
+- _size_ may specified in `px`, `pt`, or `em`.
 - _typeface_ may be any typeface available in the browser.
 
 
