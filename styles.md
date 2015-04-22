@@ -2,31 +2,41 @@
 
 ####`styles`
 The `styles` element is an optional top-level element in the [[scene file]]. Individual styles are defined by a *style name* under this element.
-
 ```yaml
 styles:
     plain:
-        extends: polygon
+        base: polygon
 ```
 
 ### style name
 Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
-
 ```yaml
 styles:
     buildings:
-        extends: polygons
+        base: polygons
 ```
 ## style parameters
 
-####`extends`
-Required _string_, naming one of the available style objects. Tangram's built-in styles are `polygons` and `sprites`. No default.
+####`base` and `mix`
+Required _string_, naming one of the available style objects. Tangram's built-in styles are `polygons`, `lines`, `sprites`, and `text`. No default.
+
+If a named style uses a single style, `base` is used.
 ```yaml
 styles:
     geo:
-        extends: polygon
+        base: polygon
     sprites:
-        extends: sprites
+        base: sprites
+```
+
+A named style may also descend from another named style – in this case, `mix` is used.
+```yaml
+styles:
+    geo:
+        base: polygon
+
+    geo-variant:
+        mix: geo
 ```
 
 ####`animated`
@@ -34,7 +44,7 @@ Optional _boolean_, `true` or `false`. When `true`, the renderer will attempt to
 ```yaml
 styles:
     water:
-        extends: polygon
+        base: polygon
         animated: true
 ```
 
@@ -43,7 +53,7 @@ Optional _string_, one of `add` or `multiply`. When set, polygons drawn with thi
 ```yaml
 styles:
     glass:
-        extends: polygon
+        base: polygon
         blend: multiply
 ```
 
@@ -54,7 +64,7 @@ Note that `texture` objects must be accompanied by a `mapping` parameter – for
 ```yaml
 styles:
     monsters:
-        extends: sprites
+        base: sprites
         texcoords: true
 ```
 
@@ -64,7 +74,7 @@ Optional _string_. Begins the shaders definition object. For more on materials, 
 ```yaml
 styles:
     buildings:
-        extends: polygons
+        base: polygons
         shaders:
             blocks:
             ...
@@ -76,7 +86,7 @@ Optional parameter. Starts a material definition block. For more on materials, s
 ```yaml
 styles:
     landuse:
-        extends: polygons
+        base: polygons
         material:
             ...
 ```
@@ -93,7 +103,7 @@ styles:
 In `halftone.yaml`:
 ```yaml
 halftone:
-    extends: polygons
+    base: polygons
     ...
 ```
 
