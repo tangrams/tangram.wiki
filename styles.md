@@ -9,7 +9,7 @@ styles:
 ```
 
 ### style name
-Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
+Required _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. Defines a new custom style. No default.
 ```yaml
 styles:
     buildings:
@@ -18,9 +18,9 @@ styles:
 ## style parameters
 
 ####`base` and `mix`
-Required _string_, naming one of the available style objects. Tangram's built-in styles are `polygons`, `lines`, `sprites`, and `text`. No default.
+Required _string_, naming one of the available style objects. Defines a style to inherit from. Tangram's built-in styles are `polygons`, `lines`, `sprites`, and `text`. No default.
 
-If a named style uses a single style, `base` is used.
+If a named style is based on one of the built-in styles, `base` is used.
 ```yaml
 styles:
     geo:
@@ -29,7 +29,7 @@ styles:
         base: sprites
 ```
 
-A named style may also descend from another named style – in this case, `mix` is used.
+A named style may also descend from another named style. In this case, `mix` is used.
 ```yaml
 styles:
     geo:
