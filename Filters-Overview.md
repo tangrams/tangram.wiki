@@ -64,7 +64,7 @@ Feature properties in a GeoJSON datasource are listed in a JSON member specifica
     "type": "Feature",
     "id": "248156318",
     "properties": {
-        "kind": "commercial"
+        "kind": "commercial",
         "area": 12148,
         "height": 63.4000000
     }
