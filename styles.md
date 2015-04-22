@@ -107,13 +107,21 @@ halftone:
     ...
 ```
 
-####`name`
-Optional _string_. Can be used in conjunction with the `url` parameter to import a style into the scene under a different name. By default, the `url` parameter attempts to import a style with the same name it appears under; the `name` parameter overrides that.
+####`style`
+Optional _string_. References a _named style_ defined either in the `styles` block, or from an external file, in conjunction with the `url` parameter.
 
-Add a style to the scene named `toner`, by importing a style named `halftone` from the file `halftone.yaml`:
+By default, the `url` parameter attempts to import a style with the same name it appears under; the `style` parameter overrides that.
+
+Add a style named "toner", using the style named "halftone" from the `styles` block:
+styles:
+    toner:
+        style: halftone
+```
+
+Add a style named "toner", by importing a style named "halftone" from the file `halftone.yaml`:
 ```yaml
 styles:
     toner:
         url: halftone.yaml
-        name: halftone
+        style: halftone
 ```
