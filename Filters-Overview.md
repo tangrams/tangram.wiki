@@ -79,12 +79,12 @@ filter:
 
 ```yaml
 filter:
-    function() {
+    function() { return feature.area > 100000 }
 ```
 
 #### Shortcuts
 
-We support a number of filter functions, including `min`, `max`, `not`, `any`, `all`, and `none` (which is a shortcut for `not: { `any`: [] }`.
+We support a number of named filter functions, including `min`, `max`, `not`, `any`, `all`, and `none` (which is a combination of `not` and `any`).
 
 ```yaml
 filter:
