@@ -20,7 +20,7 @@ layers:
 ## layer parameters
 
 ####`data`
-Required parameter. Defines the beginning of a [data block](#data-parameters).
+Required parameter. Defines the beginning of a [data block](#data-parameters). Usable by top-level layers only. No default.
 ```yaml
 layers:
     landuse:
