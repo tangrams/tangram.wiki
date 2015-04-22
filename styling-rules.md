@@ -1,19 +1,5 @@
 *This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see the [[Styles Overview]].*
 
-####`filter`
-Optional _object_ or _function_. Only features matching the filter will be included in this layer (and its sublayers). No default.
-
-For more on the filtering system, see [[Filters Overview]].
-
-```yaml
-layers:
-    roads:
-        data: { source: osm }
-        highways:
-            filter: { kind: highway }
-            style:
-                ...
-```
 ####`style`
 The `style` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a style block. There can be only one `style` per `layer` or sublayer.
 
