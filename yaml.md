@@ -156,15 +156,22 @@ Strings starting with `function` will be passed to the style builder as JavaScri
 width: function () { return 2.5 * Math.log(zoom); }
 ```
 
-#### `$zoom`
+#### `$` keywords
 
-The `$zoom` keyword is available for use in [[filters]]. It is the only Tangram keyword with the `$` prefix.
+There are two keywords with a `$` prefix, available for use in [[filters]].
 
-`$zoom` filters may be specified with optional `min` and `max` parameters.
+The `$zoom` keyword may be used to define filters with optional `min` and `max` parameters.
 
 ```yaml
 outline:
    filter: { $zoom: { min: 15, max: 20 } }
+```
+
+The `$geometry` keyword can specify a filter to match a specific geometry type, for cases with a FeatureCollection includes multiple geometry types:
+
+```yaml
+labels:
+   filter: { $geometry: point }
 ```
 
 ## multiline strings
