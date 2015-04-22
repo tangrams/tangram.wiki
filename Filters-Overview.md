@@ -82,36 +82,70 @@ filter:
     function() { return feature.area > 100000 }
 ```
 
-#### Shortcuts
+## Filter functions
 
-We support a number of named filter functions, including `min`, `max`, `not`, `any`, `all`, and `none` (which is a combination of `not` and `any`).
+We support a number of named filter functions: 
+
+- `min`
+- `max`
+- `not`
+- `any`
+- `all`
+- `none` (a combination of `not` and `any`)
+
+These functions expect a few types of inputs: `min` and `max` expect plain values, `not` expects an _object_, and `any`, `all`, and `none` expect lists of _objects_. (A _function_ counts as an _object_ in these cases.)
 
 ```yaml
 filter:
+    height: { min: 20 }
+
+filter:
     area: { max: 10000 }
 
-filter: { height: { min: 100 } }
+filter:
+    area: { min: 100, max: 10000 }
+
+filter: { not: { kind: restaurant } }
+
+filter:
+    not: { kind: [bar, pub] }
 
 filter:
     all:
-        - kind: museum
+        - { kind: museum }
         - function() { return feature.area > 100000 }
 
 filter:
-    none: { kind: [bar, pub] }
-
-filter:
+    any:
+        - { $zoom: { min: 10 }, area: { min: 10000000 } }
+        - { $zoom: { min: 12 }, area: { min: 1000000 } }
+        - { $zoom: { min: 15 }, area: { min: 10000 } }
+        - { $zoom: { min: 17 } }
 ```
+
+#### Lists imply `any`, Objects imply `all`
 
 Matching against a _list_ implies `any`. These two filters are equivalent:
 
 ```yaml
-filter: { kind: [park, forest] }
+filter: { kind: [park, forest, cemetery] }
 
 filter:
     any:
         - kind: park
         - kind: forest
+        - kind: cemetery
+```
+
+Matching against an _object_ implies all. These two filters are equivalent:
+
+```yaml
+filter: { kind: hamlet, $zoom: { min: 13 } }
+
+filter:
+    all:
+        - kind: hamlet
+        - $zoom: { min: 13 }
 ```
 
 #### Other keywords
