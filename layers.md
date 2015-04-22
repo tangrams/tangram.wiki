@@ -28,9 +28,9 @@ layers:
 ```
 
 ####`filter`
-Optional _object_ or _function_. Only features matching the filter will be included in this layer (and its sublayers). No default.
+Optional _object_ or _function_. No default.
 
-For more on the filtering system, see [[Filters Overview]].
+A `filter` element may be included once in any layer or sublayer. Only features matching the filter will be included in that layer (and its sublayers). For more on the filtering system, see [[Filters Overview]].
 
 ```yaml
 layers:
