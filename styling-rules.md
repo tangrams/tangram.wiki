@@ -76,7 +76,7 @@ style:
 
 ####`color`
 
-Optional RGB _[number, number, number]_, _hexcolor_, _web color name_, _stops_, or _function_ returning an array of _[r, g, b]_ values. RGB value range is 0-1. Default is `[1, 1, 1]` (`white`).
+Optional RGB _[number, number, number]_, _hexcolor_, _web color name_, _stops_, or _function_ returning an array of _[r, g, b]_ values. RGB value range is 0-1. Default is `[1, 1, 1]` (white).
 
 Specifies the vertex color of the feature. This color will be passed to any active shaders and used in any light calculations as "color".
 
