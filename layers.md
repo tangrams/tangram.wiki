@@ -27,6 +27,18 @@ layers:
         data: { source: osm }
 ```
 
+####`filter`
+Optional _object_ or _function_. Only features matching the filter will be included in this layer (and its sublayers). No default.
+
+For more on the filtering system, see [[Filters Overview]].
+
+```yaml
+layers:
+    roads:
+        data: { source: osm }
+        filter: { kind: highway }
+```
+
 ####`style`
 Required parameter. Defines the beginning of a [style block](#style-parameters). For style parameters, see the [[styling rules]] section.
 ```yaml
