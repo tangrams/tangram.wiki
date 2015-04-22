@@ -1,15 +1,15 @@
 Tangram currently has four built-in _draw styles_: `polygons`, `lines`, `points`, and `text`. Each draw style displays data in a different way, and some of them require specific data types.
 
-#### polygons
+#### `polygons`
 The `polygons` draw style tessellates and extrudes vector shapes into 3D geometry. It requires polygonal data.
 
-#### lines
+#### `lines`
 The `lines` draw style can turn either polygonal or line data into lines.
 
-#### points
+#### `points`
 The `points` draw style draws a square at a point, and can fill the point with either a customizable dot or a `sprite`. It can do with with point data, lines, or polygons.
 
-#### text
+#### `text`
 The `text` draw style draws a rectangle at a point, and paints it with a texture it generates based on its input datasource. It can work with point, line, or polygon data.
 
 These _draw styles_ are used as the foundation for all custom styling in Tangram. When making a new style, they are explicitly referenced in the scene file with the `base` parameter:
@@ -81,6 +81,6 @@ The content of the text is based on a parameter specified in the scene file, whi
 The style of the text is also specified in the scene file.
 
 #### `text` parameters
-Styles which are extensions of the `text` style can take the following parameters:
+Styles which are extensions of the `text` style can take the following special parameters:
 
-- examples
+- `text_source` - Defaults to "name", accepts other parameter name or function.
