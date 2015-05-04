@@ -40,7 +40,7 @@ YAML supports two kinds of syntax when writing nested objects: _whitespace synta
 
 ####whitespace syntax
 
-_Whitespace syntax_ requires each level of an object to be indented with spaces – any number of spaces is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it tends to result in longer files.
+_Whitespace syntax_ requires each level of an object to be indented with spaces – any number of spaces or tabs is allowed, as long as it's consistent throughout the file. It is relatively easy to read, though it tends to result in longer files.
 
 ```yaml
 element:
@@ -52,6 +52,10 @@ element:
         parameter2: value2
 ```
 
+_Note:_ if you mix spaces and tabs, the parser will throw an error like this one:
+```
+YAMLException {name: "YAMLException", reason: "bad indentation of a mapping entry"}
+``` 
 #### bracket syntax
 Here is the same object as the first example above, written in the more compact _bracket syntax_:
 ```yaml
