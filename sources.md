@@ -10,16 +10,16 @@ The source below is named `osm`:
 ```yaml
 sources:
     osm:
-        type: GeoJSONTileSource
+        type: GeoJSON
         url:  http://vector.mapzen.com/osm/all/{z}/{x}/{y}.json
 ```
 
 #### type
 Required _string_. Three options are currently supported:
 
-- `GeoJSONTileSource`
-- `MVTSource`
-- `TopoJSONTileSource`
+- `GeoJSON`
+- `MVT`
+- `TopoJSON`
 
 #### url
 Required _string_. Specifies the source's _URL_.
@@ -27,8 +27,8 @@ Required _string_. Specifies the source's _URL_.
 ```yaml
 sources:
     osm:
-        type: 'MVTSource'
-        url:  'http://vector.mapzen.com/osm/all/{z}/{x}/{y}.mapbox'
+        type: 'MVT'
+        url:  'http://vector.mapzen.com/osm/all/{z}/{x}/{y}.mvt'
 ```
 
 Other datasources may have different URL schemes:
@@ -36,7 +36,7 @@ Other datasources may have different URL schemes:
 ```yaml
 sources:
     local:
-        type: 'GeoJSONTileSource'
+        type: 'GeoJSON'
         url: 'http://localhost:8000/tiles/{x}-{y}-{z}.json'
 ```
 
@@ -61,7 +61,7 @@ The `url` may require an access token:
 
 ```yaml
 mapbox:
-    type: MVTSource,
+    type: MVT,
     url: http://{s:[a,b,c,d]}.tiles.mapbox.com/v4/mapbox.mapbox-streets-v6-dev/{z}/{x}/{y}.vector.pbf?access_token=pk.eyJ1IjoiYmNhbXBlciIsImJiOiJWUmh3anY0In0.1fgSTNWpQV8-5sBjGbBzGg
 ```
 
@@ -73,7 +73,7 @@ Sets the highest zoom level which will be requested from the datasource. At high
 ```yaml
 sources:
     local:
-        type: 'GeoJSONTileSource'
+        type: 'GeoJSON'
         url: 'localhost:8000//tiles/{x}-{y}-{z}.json'
         max-zoom: 15
 ```
@@ -82,27 +82,27 @@ sources:
 
 ```yaml
 mapzen:
-    type: MVTSource,
-    url: http://vector.mapzen.com/osm/all/{z}/{x}/{y}.mapbox
+    type: MVT,
+    url: http://vector.mapzen.com/osm/all/{z}/{x}/{y}.mvt
 
 mapzen-geojson:
-    type: GeoJSONTileSource,
+    type: GeoJSON,
     url: http://vector.mapzen.com/osm/all/{z}/{x}/{y}.json
 
 local:
-    type: GeoJSONTileSource,
+    type: GeoJSON,
     url: http://localhost:8080/all/{z}/{x}/{y}.json
 
 mapzen-topojson:
-    type: TopoJSONTileSource,
+    type: TopoJSON,
     url: http://vector.mapzen.com/osm/all/{z}/{x}/{y}.topojson
 
 osm:
-    type: GeoJSONTileSource,
+    type: GeoJSON,
     url: http://tile.openstreetmap.us/vectiles-all/{z}/{x}/{y}.json
 
 mapbox:
-    type: MVTSource,
+    type: MVT,
     url: http://{s:[a,b,c,d]}.tiles.mapbox.com/v4/mapbox.mapbox-streets-v6-dev/{z}/{x}/{y}.vector.pbf?access_token=pk.eyJ1IjoiYmNhbXBlciIsImEiOiJWUmh3anY0In0.1fgSTNWpQV8-5sBjGbBzGg,
     max_zoom: 15
 ```
