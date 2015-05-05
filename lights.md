@@ -76,7 +76,9 @@ light1:
 
 #### `visible`
 
-Optional _Boolean_. Allows a defined light to be disabled or enabled through the JavaScript API.
+Optional _Boolean_. Default is `true`.
+
+Allows a defined light to be disabled or enabled through the JavaScript API.
 
 ```yaml
 light1:
