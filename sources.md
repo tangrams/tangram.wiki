@@ -18,8 +18,9 @@ sources:
 Required _string_. Three options are currently supported:
 
 - `GeoJSON`
-- `MVT`
+- `MVT` (Mapbox Vector Tiles)
 - `TopoJSON`
+- `VTM` (OpenScienceMap vector tiles)
 
 #### url
 Required _string_. Specifies the source's _URL_.
