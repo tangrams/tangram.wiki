@@ -10,14 +10,14 @@ The source below is named `osm`:
 ```yaml
 sources:
     osm:
-        type: GeoJSON
+        type: GeoJSONTiles
         url:  http://vector.mapzen.com/osm/all/{z}/{x}/{y}.json
 ```
 
 #### type
 Required _string_. Three options are currently supported:
 
-- `GeoJSON`
+- `GeoJSONTiles`
 - `MVT` (Mapbox Vector Tiles)
 - `TopoJSON`
 - `VTM` (OpenScienceMap vector tiles)
@@ -37,7 +37,7 @@ Other datasources may have different URL schemes:
 ```yaml
 sources:
     local:
-        type: 'GeoJSON'
+        type: 'GeoJSONTiles'
         url: 'http://localhost:8000/tiles/{x}-{y}-{z}.json'
 ```
 
@@ -74,7 +74,7 @@ Sets the highest zoom level which will be requested from the datasource. At high
 ```yaml
 sources:
     local:
-        type: 'GeoJSON'
+        type: 'GeoJSONTiles'
         url: 'localhost:8000//tiles/{x}-{y}-{z}.json'
         max-zoom: 15
 ```
@@ -87,11 +87,11 @@ mapzen:
     url: http://vector.mapzen.com/osm/all/{z}/{x}/{y}.mvt
 
 mapzen-geojson:
-    type: GeoJSON,
+    type: GeoJSONTiles,
     url: http://vector.mapzen.com/osm/all/{z}/{x}/{y}.json
 
 local:
-    type: GeoJSON,
+    type: GeoJSONTiles,
     url: http://localhost:8080/all/{z}/{x}/{y}.json
 
 mapzen-topojson:
@@ -99,7 +99,7 @@ mapzen-topojson:
     url: http://vector.mapzen.com/osm/all/{z}/{x}/{y}.topojson
 
 osm:
-    type: GeoJSON,
+    type: GeoJSONTiles,
     url: http://tile.openstreetmap.us/vectiles-all/{z}/{x}/{y}.json
 
 mapbox:
