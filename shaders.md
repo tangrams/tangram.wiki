@@ -12,8 +12,8 @@ According to their position on the engine pipeline, three different `shaders` pa
 	* `globals`: allows the user to define global functions
 	* `position`: modify the position
 	* `normal`: modify the normal
-	* `color`: modify the color
-	* `filter`: modify the filter
+	* `color`: modify the color before lighting
+	* `filter`: modify the color after lighting
 
 ```yaml
 styles:
