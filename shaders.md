@@ -4,7 +4,7 @@
 
 The `shaders` element is an optional element in a [[style]], defined as a top-level element under a _style name_. It defines several injection points on the main style shader.
 
-According to their position on the engine pipeline, three different `shaders` parameters can be injected:
+The `shaders` block has three optional elements – the `blocks` element has a number of sub-parameters.
 
 - `defines` - allows preprocessing switches to be set before shader compilation.
 - `uniforms` - a shortcut block for defining _uniforms_.
