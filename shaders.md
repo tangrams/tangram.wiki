@@ -2,7 +2,7 @@
 
 # `shaders`
 
-The `shaders` element is an optional element in a [[style]], defined as a top-level element under a _style name_. It defines several injection points on the main style shader.
+The `shaders` element is an optional element in a [[style]]. It allows graphics code to be .
 
 The `shaders` block has three optional elements – the `blocks` element has a number of sub-parameters.
 
