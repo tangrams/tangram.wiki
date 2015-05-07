@@ -9,7 +9,7 @@ According to their position on the engine pipeline, three different `shaders` pa
 - `defines` - allows preprocessing switches to be set before shader compilation.
 - `uniforms` - a shortcut block for defining _uniforms_.
 - `blocks`:
-	* `globals`: allows the user to define global functions
+	* `global`: allows the user to define global functions
 	* `position`: modify the position
 	* `normal`: modify the normal
 	* `color`: modify the color before lighting
@@ -25,7 +25,7 @@ styles:
             u_speed: 2.5
         shaders:
             blocks:
-                globals: |
+                global: |
             	    float getGrayscale(vec3 p) { return (p.r + p.g + p.b) / 3.0; }
                 position: |
                     position.z *= (sin(position.z + u_time * u_speed) + 1.0);
@@ -96,7 +96,7 @@ TANGRAM_SPOTLIGHT_ATTENUATION_OUTER_RADIUS
 ## `uniforms`
 Optional parameter. Defines the start of a `uniforms` block.
 
-Allows shortcuts for declaring globally-accessible _uniform_ variables, for use in the injection points for `globals`, `position`, `normal`, `color` and `filter`  blocks.
+Allows shortcuts for declaring globally-accessible _uniform_ variables, for use in the injection points for `global`, `position`, `normal`, `color` and `filter`  blocks.
 
 Uniforms are declared as key-value pairs; types are inferred by the [[YAML]] parser, and the corresponding uniform declarations are injected into the shaders automatically.
 
@@ -138,22 +138,22 @@ varying vec2 v_texcoord;
 ```
 
 ## `blocks`
-Optional parameter. Here is where you can define at least one of the following blocks: `globals`, `position`, `normal`, `color` and `filter`.
+Optional parameter. Here is where you can define at least one of the following blocks: `global`, `position`, `normal`, `color` and `filter`.
 
 ```yaml
 shaders:
     blocks:
-        globals: …
+        global: …
         position: …
         normal: …
         color: …
         filter: …
 ```
 
-The `blocks` element defines the `globals`, `position`, `normal`, `color` and `filter` blocks, to be injected on the _vertex_ and/or _fragment_ shader before their compilation.
+The `blocks` element defines the `global`, `position`, `normal`, `color` and `filter` blocks, to be injected into the _vertex_ and/or _fragment_ shader before their compilation.
 
 ### `position`
-Optional element. Defines the start of a `position` block, written in GLSL, which is injected on the _vertex_ shader.
+Optional element. Defines the start of a `position` block, written in GLSL, which is injected into the _vertex_ shader.
 
 This block has access to the `position` variable, which contains the position of the current vertex, and takes the form `vec3(x, y, z)`.
 
@@ -162,22 +162,22 @@ blocks:
     position: position.z *= (sin(position.z + u_time) + 1.0);
 ```
 
-### `globals`
-Optional parameter. Defines the start of a `globals` block.
+### `global`
+Optional parameter. Defines the start of a `global` block.
 
-Defines uniforms and functions to be available globally (for both _fragment_ and _vertex_ shaders, to be use at the injection points for `position`, `normal`, `color` and `filter`  blocks).
+Defines uniforms and functions to be available globally (for both _fragment_ and _vertex_ shaders, to be used at the injection points for `position`, `normal`, `color` and `filter`  blocks).
 
 ```yaml
 shaders:
 		blocks:
-    			globals:
+    			global:
         			float getGrayscale(vec3 p) { return (p[0] + p[1] + p[2]) / 3.0; }
 ```
 
 ### `normal`
-Optional element. Defines the start of a `normal` block, written in GLSL, which is injected on the _fragment_ shader.
+Optional element. Defines the start of a `normal` block, written in GLSL, which is injected into the _fragment_ shader.
 
-This block has access to the `normal` variable, which holds the takes the form `vec3(x, y, z)`.
+This block has access to the `normal` variable, which takes the form `vec3(x, y, z)`.
 
 ```yaml
 blocks:
@@ -187,9 +187,9 @@ blocks:
 ```
 
 ### `color`
-Optional element. Defines the start of a `color` block, written in GLSL, which is injected on the _fragment_ shader.
+Optional element. Defines the start of a `color` block, written in GLSL, which is injected into the _fragment_ shader.
 
-This block has access to the `color` variable, which holds the takes the form `vec4(r, g, b, a)`.
+This block has access to the `color` variable, which takes the form `vec4(r, g, b, a)`. Lighting is applied after this `color` is set.
 
 ```yaml
 blocks:
@@ -197,16 +197,16 @@ blocks:
 ```
 
 ### `filter`
-Optional element. Defines the start of a `filter` block, written in GLSL, which is injected on the _fragment_ shader.
+Optional element. Defines the start of a `filter` block, written in GLSL, which is injected into the _fragment_ shader.
 
-This block has access to the `color` variable after lights are apply, which holds the takes the form `vec4(r, g, b, a)`.
+This block has access to the `color` variable after lighting has been applied – it takes the form `vec4(r, g, b, a)`. 
 
 ```yaml
 blocks:
     color: color.rgb = vec3(1.0, .5, .5);
 ```
 
-# Apendix
+# Appendix
 
 ## Materials specs in style shaders
 
