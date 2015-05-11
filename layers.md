@@ -39,36 +39,36 @@ layers:
         filter: { kind: highway }
 ```
 
-####`style`
-Required parameter. Defines the beginning of a [style block](#style-parameters). For style parameters, see the [[styling rules]] section.
+####`draw`
+Required parameter. Defines the beginning of a [draw block](#draw-parameters). For draw parameters, see the [[styling rules]] section.
 ```yaml
 layers:
     landuse:
         data: { source: osm }
-        style:
+        draw:
             ...
 ```
 
 ####sublayer name
 Optional _string_. Can be anything except the [[reserved keywords|yaml#reserved keywords]]. No default.
 
-Defines a _sublayer_. Sublayers can have all `layer` parameters except `data`, and can be nested. `style` and `filter` definitions are inherited, and match simultaneously – see the [[Filters Overview]].
+Defines a _sublayer_. Sublayers can have all `layer` parameters except `data`, and can be nested. `draw` and `filter` definitions are inherited, and match simultaneously – see the [[Filters Overview]].
 
 ```yaml
 layers:
     landuse:
         data: { source: osm }
         filter: ...
-        style: ...
+        draw: ...
         sublayer:
             filter: ...
-            style: ...
+            draw: ...
         sublayer2:
             filter: ...
-            style: ...
+            draw: ...
             subsublayer:
                 filter: ...
-                style: ...
+                draw: ...
 ```
 
 #### `properties`
@@ -81,9 +81,10 @@ buildings:
     properties:
         min-height: 30
         color: [.3, .3, .5]
-    style:
-        filter: function() { return feature.height > properties.min-height; }
-        color: function () { return properties.color; }
+    draw:
+        polygons:
+            filter: function() { return feature.height > properties.min-height; }
+            color: function () { return properties.color; }
 ```
 
 
@@ -115,6 +116,6 @@ The above `layer` refers to the below object:
 Because the _layer name_ is the same as the name of the GeoJSON object, the `data` object's `layer` parameter can be omitted.
 
 
-## `style` parameters
+## `draw` parameters
 
 See the [[styling rules]] section.
