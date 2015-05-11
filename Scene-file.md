@@ -2,7 +2,13 @@ The **scene file** is a [YAML](http://en.wikipedia.org/wiki/YAML) document which
 
 ## Top-level Elements
 
-There are six top-level elements allowed in a scene. Each defines the beginning of a _block_ named for the parameter.
+There are a variety of top-level elements allowed in a scene. Each defines the beginning of a _block_ named for the parameter.
+
+####`scene`
+Optional parameter. Sets a number of scene-wide parameters:
+
+- `background`: sets the map's background color
+- `animated`: a boolean toggle to force per-frame updates.
 
 ####`sources`
 Required parameter. The `sources` block identifies datasources.
