@@ -1,7 +1,12 @@
 *This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see the [[Styles Overview]].*
 
-####`style`
-The `style` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a style block. There can be only one `style` per `layer` or sublayer.
+####`draw`
+The `draw` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a _draw group_. There can be only one `style` per `layer` or sublayer.
+
+####drawing style
+A _drawing style_ must be named under a [[draw]] group. It defines the beginning of a style block. There can be only one style per `layer` or sublayer.
+
+The _drawing style_ is named either one of the four styles, or a custom name, with a `style` sub-element naming a pre-defined style.
 
 Rules defined in `style` blocks will descend into any sublayers.
 
@@ -11,7 +16,8 @@ Rules defined in `style` blocks will descend into any sublayers.
 layers:
     water:
         data: { source: osm }
-        style:
+        draw:
+            polygons:
             ...
 ```
 
