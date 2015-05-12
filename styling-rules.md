@@ -1,14 +1,14 @@
 *This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see the [[Styles Overview]].*
 
 ####`draw`
-The `draw` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a _draw group_. There can be only one `style` per `layer` or sublayer.
+The `draw` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a _draw group_. There can be only one `draw` group per `layer` or sublayer.
 
 ####drawing style
-A _drawing style_ must be named under a [[draw]] group. It defines the beginning of a style block. There can be only one style per `layer` or sublayer.
+A _drawing style_ must be named under a [[draw]] group. It defines the beginning of a draw block.
 
 The _drawing style_ is named either one of the four styles, or a custom name, with a `style` sub-element naming a pre-defined style.
 
-Rules defined in `style` blocks will descend into any sublayers.
+Rules defined in `draw` blocks will descend into any sublayers.
 
 *Note*: This is not to be confused with the [[styles]] element, which is a top-level element in the scene file used to define [[materials]] and [[shaders]].
 
