@@ -34,16 +34,18 @@ style:
 ####`order`
 Required _integer_ or _function_. No default.
 
-Sets the drawing order of the layer, to be used in case of depth collisions. Higher-ordered layers will be drawn over lower-ordered layers. This value inherits _additively_ to any sublayers.
+Sets the drawing order of the draw style, to be used in case of depth collisions. Higher-ordered layers will be drawn over lower-ordered layers. Child rules override parent rules.
 
 ```yaml
 layers:
     roads:
-        style:
-            order: 1
+        draw:
+            lines: 
+                order: 1
         sublayer:
-            style:
-                order: 1   # this layer's order is now 2
+            draw:
+                lines:
+                    order: 2   # this layer's order is now 2
 ```
 
 ####`interactive`
@@ -52,18 +54,9 @@ Optional _boolean_ or _function_ returning `true` or `false`. Default is `false`
 When `true`, activates _Feature Selection_ – the feature can be queried via the [[Javascript API]].
 
 ```yaml
-style:
-    interactive: true
-```
-
-####`visible`
-Option _boolean_ or _function_ returning `true` or `false`. Default is `true`.
-
-Sets the visibility of the layer. Handy for manipulation via the [[JavaScript API]], or for testing.
-
-```yaml
-style:
-    visibile: false
+draw:
+    polygons:
+        interactive: true
 ```
 
 ####`color`
@@ -73,39 +66,44 @@ Optional RGB _[number, number, number]_, _hexcolor_, _web color name_, _stops_, 
 Specifies the vertex color of the feature. This color will be passed to any active shaders and used in any light calculations as "color".
 
 ```yaml
-style:
-    color: [.7, .7, .7]
+draw:
+    polygons:
+        color: [.7, .7, .7]
 ```
 
 ```yaml
-style:
-    color: red
+draw:
+    polygons:
+        color: red
 ```
 
 ```yaml
-style:
-    color: '#ff00ff'
+draw:
+    polygons:
+        color: '#ff00ff'
 ```
 
 ```yaml
-style:
-    color: function() { return [zoom, .5, .5]; }
+draw:
+    polygons:
+        color: function() { return [$zoom, .5, .5]; }
 ```
 
 ####`width`
 Optional _number_, _stops_, or _function_, in meters `m` or pixels `px`. No default. Default units are `m`.
 
-Sets the width of any `outline` or other linear feature such as roads.
+Sets the width of a line feature, such as a road.
 
 ```yaml
-style:
-    width: 9
+draw:
+    lines:
+        width: 9
 ```
 
 ####`outline`
 Optional element. Defines the start of an outline style block. See [[styling-rules#outline-parameters]].
 
-Can take the `style` parameters `color` and `width`, as defined above.
+Can take the `draw` style parameters `color` and `width`, as defined above.
 
 ####`font`
 Optional element. Defines the start of a font style block. See [[styling-rules#font-parameters]].
@@ -118,20 +116,20 @@ Optional _string_, one of any named `sprites` in a `texture` element.
 Sets the sprite to be used when drawing a `sprites` style.
 
 ```yaml
-style:
-    name: icons
-    size: 32px
-    sprite: museum
+draw:
+    icons:
+        size: 32px
+        sprite: museum
 ```
 
 ####`size`
 Optional _number_, in `px`. Sets the size of any `sprite` elements.
 
 ```yaml
-style:
-    name: icons
-    size: 32px
-    sprite: museum
+draw:
+    icons:
+        size: 32px
+        sprite: museum
 ```
 
 ## outline parameters
@@ -139,11 +137,11 @@ style:
 ####`cap`
 Optional _string_, one of `butt` or `round`. Default is `butt`.
 
-Sets the shape of the ends of lines drawn with the line polygon style.
+Sets the shape of the ends of features drawn with a line style.
 
 ```yaml
-style:
-    outline:
+draw:
+    lines:
         color: black
         cap: round
 ```
@@ -151,11 +149,11 @@ style:
 ####`join`
 Optional _string_, one of `butt`, `angle`, `round`, or `mitre`. Default is `butt`.
 
-Sets the shape of joints in multi-segment lines drawn with the line polygon style. 
+Sets the shape of joints in multi-segment lines, for features drawn with a line style.
 
 ```yaml
-style:
-    outline:
+draw:
+    lines:
         color: black
         join: round
 ```
@@ -168,9 +166,10 @@ Required _number_, in `px`, `pt`, or `em`. No default.
 Sets the size of the label.
 
 ```yaml
-style:
-    font:
-        size: 12px
+draw:
+    text:
+        font:
+            size: 12px
 ```
 
 ####`typeface`
@@ -198,6 +197,7 @@ font:
 font:
      typeface: bold 20pt Courier
 ```
+
 ####`fill`
 Optional _color_. Follows the specs of [[color|styling-rules#color]]. Default is `[0, 0, 0]`.
 
