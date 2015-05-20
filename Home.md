@@ -35,5 +35,4 @@ These pages list the objects and parameters of the scene file, as well as their 
 - [[styles]]  
 - [[layers]]  
 - [[draw]]  
-- [[styling rules]]  
 - [[shaders]]  
