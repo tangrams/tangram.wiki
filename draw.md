@@ -124,12 +124,12 @@ draw:
 ```
 
 ####`outline`
-Optional element. Defines the start of an outline style block. See [[styling-rules#outline-parameters]].
+Optional element. Defines the start of an outline style block. See [[draw#outline-parameters]].
 
 Can take the `draw` style parameters `color` and `width`, as defined above.
 
 ####`font`
-Optional element. Defines the start of a font style block. See [[styling-rules#font-parameters]].
+Optional element. Defines the start of a font style block. See [[draw#font-parameters]].
 
 Enables labels.
 
@@ -222,7 +222,7 @@ font:
 ```
 
 ####`fill`
-Optional _color_. Follows the specs of [[color|styling-rules#color]]. Default is `[0, 0, 0]`.
+Optional _color_. Follows the specs of [[color|draw#color]]. Default is `[0, 0, 0]`.
 
 Sets the fill color of the label.
 
@@ -232,7 +232,7 @@ font:
 ```
 
 ####`stroke`
-Optional _color_ or _{color, width}_. _colors_ follow the specs of [[color|styling-rules#color]]. Default is `[1.0, 1.0, 1.0]`.
+Optional _color_ or _{color, width}_. _colors_ follow the specs of [[color|draw#color]]. Default is `[1.0, 1.0, 1.0]`.
 
 Sets the stroke color (and optionally, width) of the label.
 
