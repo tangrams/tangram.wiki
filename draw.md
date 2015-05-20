@@ -1,7 +1,7 @@
 *This is the technical documentation for Tangram's styling system. For a conceptual overview of the styling system, see the [[Styles Overview]].*
 
 ####`draw`
-The `draw` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a _draw group_. There can be only one `draw` group per `layer` or sublayer.
+The `draw` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a _draw group_. There can be only one `draw` group per `layer` or _sublayer_.
 
 ####drawing style
 A _drawing style_ must be named under a [[draw]] group. It defines the beginning of a draw block.
