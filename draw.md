@@ -158,7 +158,7 @@ draw:
 ## outline parameters
 
 ####`cap`
-Optional _string_, one of `butt` or `round`. Default is `butt`.
+Optional _string_, one of `butt`, `square`, or `round` following the [SVG protocol](http://www.w3.org/TR/SVG/painting.html#StrokeLinecapProperty). Default is `butt`.
 
 Sets the shape of the ends of features drawn with a line style.
 
@@ -170,7 +170,7 @@ draw:
 ```
 
 ####`join`
-Optional _string_, one of `butt`, `angle`, `round`, or `mitre`. Default is `butt`.
+Optional _string_, one of `butt`, `round`, or `miter` following the [SVG protocol](http://www.w3.org/TR/SVG/painting.html#StrokeLinecapProperty). Default is `butt`.
 
 Sets the shape of joints in multi-segment lines, for features drawn with a line style.
 
