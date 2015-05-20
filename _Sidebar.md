@@ -22,7 +22,6 @@
 [[shaders]]  
 [[sources]]  
 [[styles]]  
-[[styling rules]]  
 [[yaml]]  
 
 [[Javascript API]]  
