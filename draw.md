@@ -4,12 +4,12 @@
 The `draw` element is a required element in the [[layer|layers]] and [[sublayer|layers#sublayer-name]] elements. It defines the beginning of a _draw group_. There can be only one `draw` group per `layer` or _sublayer_.
 
 ####drawing style
-A _drawing style_ must be named under a [[draw]] group. It defines the beginning of a draw block.
+A _drawing style_ must be named under a [[draw]] group. It defines the beginning of a _draw block_.
 
 The name of the style must be either:
 
-- one of the four built-in styles ("polygons", "lines" etc)
-- or a custom name, with a `style` sub-element naming a custom style defined in the [[styles]] element.
+- one of the four built-in styles ("polygons", "lines", "sprites", or "text")
+- a custom name, with a `style` sub-element naming a custom style defined in the [[styles]] element.
 
 An example of using a built-in draw style:
 ```yaml
