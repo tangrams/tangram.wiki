@@ -53,7 +53,7 @@ Here's a very simple scene file:
 ```yaml
 sources:
     osm:
-        type: GeoJSONTileSource
+        type: GeoJSONTiles
         url:  http://vector.mapzen.com/osm/all/{z}/{x}/{y}.json
 
 layers:
